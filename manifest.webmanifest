@@ -1,0 +1,17 @@
+{
+ "name": "Ready2Send",
+ "short_name": "Ready2Send",
+ "description": "보내기 전에, 내 폰에서 딱 맞게",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#d63d1a",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>증명사진 규격 맞추기 · 사진 크기·용량 조절 — Ready2Send</title>
+<meta name="description" content="증명사진을 3.5×4.5cm, 3×4cm 반명함 등 규격 픽셀과 용량 제한(200KB 등)에 맞춰 무료로 자르고, 편의점 인화용 4×6 한 장으로 만들어요. 서버 업로드 없음.">
+<link rel="canonical" href="https://ready2send.pe.kr/photo.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="증명사진 규격 맞추기 · 사진 크기·용량 조절 — Ready2Send"><meta property="og:description" content="증명사진을 3.5×4.5cm, 3×4cm 반명함 등 규격 픽셀과 용량 제한(200KB 등)에 맞춰 무료로 자르고, 편의점 인화용 4×6 한 장으로 만들어요. 서버 업로드 없음.">
+<meta property="og:url" content="https://ready2send.pe.kr/photo.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "증명사진 규격 맞추기", "description": "증명사진을 3.5×4.5cm, 3×4cm 반명함 등 규격 픽셀과 용량 제한(200KB 등)에 맞춰 무료로 자르고, 편의점 인화용 4×6 한 장으로 만들어요. 서버 업로드 없음.", "url": "https://ready2send.pe.kr/photo.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "여권 사진도 여기서 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "크기(3.5×4.5cm)와 얼굴 위치는 맞출 수 있어요. 다만 여권은 배경·표정·조명 기준이 엄격하고, 6개월 이내 촬영본이어야 해서 사진관 촬영을 권해요. 이 도구는 이미 찍은 사진 파일을 규격에 맞추는 용도예요."}}, {"@type": "Question", "name": "픽셀은 몇으로 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "3.5×4.5cm를 300DPI로 만들면 413×531픽셀이에요. 접수 사이트가 픽셀을 따로 정해 두었다면 \"직접 입력\"에서 픽셀로 넣으세요."}}, {"@type": "Question", "name": "용량 제한은요?", "acceptedAnswer": {"@type": "Answer", "text": "오른쪽 \"용량 제한\"에서 고르면 그 아래로 맞춰 저장돼요. 크기(픽셀)는 그대로 두고 화질만 조절해요."}}, {"@type": "Question", "name": "편의점에서 인화하려면?", "acceptedAnswer": {"@type": "Answer", "text": "\"인화용 4×6 저장\"을 누르면 10×15cm 한 장에 여러 장이 배치된 파일이 나와요. 인화기에서 4×6(4R) 크기로 뽑아 선을 따라 자르면 돼요."}}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html" aria-current=page>증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">개인정보 가리기</a><a href="pdf.html">사진→PDF</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>증명사진 규격 맞추기</h1>
+<p class="mut" style="margin-top:8px">사진을 넣고, 규격을 고르고, 끌어서 얼굴을 맞추면 끝. <span class="promise">🔒 <b>서버로 안 보내요</b> 사진은 이 기기 안에서만 처리돼요</span></p>
+<div class="work" style="margin-top:18px">
+<div>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 고르기">
+  <div><div class="ic">🪪</div><b>사진을 끌어다 놓거나 눌러서 고르기</b><p class="mut small" style="margin:4px 0 0">JPG·PNG·WEBP · 붙여넣기(Ctrl+V)도 돼요</p></div></div>
+<input type="file" id="file" accept="image/*,.heic,.heif"  hidden>
+<div id="stage" hidden><div class="stage"><canvas id="view" aria-label="사진 맞추기. 끌어서 옮기고, 휠이나 두 손가락으로 확대해요"></canvas></div>
+<p class="hint">끌어서 옮기고, 마우스 휠·두 손가락으로 확대해요. 키보드 화살표로 미세 조정. 노란 선에 정수리, 노란 띠 안에 턱이 오게 맞추세요.</p></div>
+</div>
+<div class="panel">
+<h3>1. 규격</h3><div class="chips" id="presets"></div>
+<div id="custom" hidden style="margin-top:10px"><div class="row">
+<label class="f">가로<input type="number" id="cw" value="3.5" step=".1" min=".1"></label>
+<label class="f">세로<input type="number" id="ch" value="4.5" step=".1" min=".1"></label>
+<label class="f">단위<select id="cu"><option value="cm">cm</option><option value="px">픽셀</option></select></label></div></div>
+<p class="small mut" id="spec" style="margin:8px 0 0"></p>
+<h3>2. 맞추기</h3>
+<div id="tools" hidden>
+<label class="f">확대<input type="range" id="zoom" min="-1.5" max="3" step=".01" value="0"></label>
+<label class="f">기울기 바로잡기 <span id="rotv" class="mut">0°</span><input type="range" id="rot" min="-15" max="15" step=".5" value="0"></label>
+<div class="row"><label class="small"><input type="checkbox" id="guide" checked> 얼굴 위치 안내선</label><button type="button" class="chip" id="fit">처음 크기로</button></div>
+</div>
+<div class="row" style="margin-top:10px">
+<label class="f">해상도<select id="dpi"><option value="300">300DPI (인화·접수)</option><option value="200">200DPI</option><option value="150">150DPI</option><option value="100">100DPI</option></select></label>
+<label class="f">빈 곳 색<select id="bg"><option value="#ffffff">흰색</option><option value="#eaf1fb">연하늘</option><option value="#e9e9e9">연회색</option></select></label></div>
+<label class="f">용량 제한<select id="maxkb"><option value="0">제한 없음</option><option value="100">100KB 이하</option><option value="200">200KB 이하</option><option value="300">300KB 이하</option><option value="500">500KB 이하</option><option value="1024">1MB 이하</option></select></label>
+<h3>3. 저장</h3>
+<div class="btns"><button type="button" class="btn wide" id="save">사진 저장 (JPG)</button>
+<button type="button" class="btn ghost wide" id="sheet">인화용 4×6 저장</button>
+<button type="button" class="btn ghost wide" id="again">다른 사진</button></div>
+<div class="out" id="out" hidden aria-live="polite"></div>
+</div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose">
+<div class="note">접수처마다 규격이 조금씩 달라요. 꼭 <b>시험 공고문이나 접수 화면의 사진 안내</b>를 먼저 확인하고 그 숫자대로 맞추세요. 자주 쓰는 규격은 <a href="guide/photo-size.html">증명사진 규격 정리</a>에 모아 두었어요.</div>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>여권 사진도 여기서 만들 수 있나요?</summary><p>크기(3.5×4.5cm)와 얼굴 위치는 맞출 수 있어요. 다만 여권은 배경·표정·조명 기준이 엄격하고, 6개월 이내 촬영본이어야 해서 사진관 촬영을 권해요. 이 도구는 이미 찍은 사진 파일을 규격에 맞추는 용도예요.</p></details><details><summary>픽셀은 몇으로 해야 하나요?</summary><p>3.5×4.5cm를 300DPI로 만들면 413×531픽셀이에요. 접수 사이트가 픽셀을 따로 정해 두었다면 "직접 입력"에서 픽셀로 넣으세요.</p></details><details><summary>용량 제한은요?</summary><p>오른쪽 "용량 제한"에서 고르면 그 아래로 맞춰 저장돼요. 크기(픽셀)는 그대로 두고 화질만 조절해요.</p></details><details><summary>편의점에서 인화하려면?</summary><p>"인화용 4×6 저장"을 누르면 10×15cm 한 장에 여러 장이 배치된 파일이 나와요. 인화기에서 4×6(4R) 크기로 뽑아 선을 따라 자르면 돼요.</p></details></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다. © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/photo.js"></script>
+</body></html>
