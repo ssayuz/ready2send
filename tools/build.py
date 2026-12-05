@@ -8,12 +8,17 @@ URL = S['url'].rstrip('/')
 TODAY = date.today().isoformat()
 PAGES = []
 
-NAV = [('photo.html', '증명사진'), ('shrink.html', '용량 줄이기'), ('hide.html', '개인정보 가리기'), ('pdf.html', '사진→PDF'), ('guide/', '안내')]
+NAV = [('photo.html', '증명사진'), ('shrink.html', '용량 줄이기'), ('hide.html', '가리기'), ('pdf.html', 'PDF'), ('index.html#all', '전체 도구'), ('guide/', '안내')]
 
 
-def layout(path, title, desc, body, scripts=(), ld=None):
+def layout(path, title, desc, body, scripts=(), ld=None, fonts=''):
     depth = path.count('/')
     up = '../' * depth
+    tool = next((t for t in TOOLS if t[0] == path), None)
+    if tool:  # 도구 페이지 아래에 같은 묶음의 다른 도구
+        rel = [t for t in TOOLS if t[0] != path and t[4] == tool[4]][:3] + [t for t in TOOLS if t[0] != path and t[4] != tool[4]][:3]
+        body += ('<section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools">'
+                 + ''.join(f'<a class="tool" href="{up}{h}"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></a>' for h, i, t, d, _ in rel) + '</div></div></section>')
     canon = f"{URL}/{path.replace('index.html', '')}"
     nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if path.startswith(h.rstrip("/")) else ""}>{t}</a>' for h, t in NAV)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
@@ -35,7 +40,7 @@ def layout(path, title, desc, body, scripts=(), ld=None):
 <meta name="theme-color" content="#d63d1a">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700{fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}css/app.css">{lds}
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{up}index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구">{nav}</nav></div></header>
@@ -72,12 +77,19 @@ DROP = '''<div class="drop" id="drop" role="button" tabindex="0" aria-label="사
   <div><div class="ic">{ic}</div><b>{t}</b><p class="mut small" style="margin:4px 0 0">{s}</p></div></div>
 <input type="file" id="file" accept="image/*,.heic,.heif" {multi} hidden>'''
 
-TOOLS = [
-    ('photo.html', '🪪', '증명사진 규격 맞추기', '여권·주민증·이력서·자격시험 규격으로 자르고, 용량 제한까지 맞춰요. 편의점 인화용 4×6 한 장도.'),
-    ('shrink.html', '🗜️', '사진 용량 줄이기', '"200KB 이하" 같은 제한에 맞춰 여러 장을 한 번에 줄여요. 위치 정보도 같이 지워요.'),
-    ('hide.html', '🙈', '개인정보 가리기', '신분증·통장 사본의 주민번호를 가리고 "○○ 제출용" 워터마크를 넣어요.'),
-    ('pdf.html', '📄', '사진 → PDF', '서류 사진 여러 장을 PDF 하나로. 신분증 앞뒤를 한 쪽에 넣을 수도 있어요.'),
+TOOLS = [  # (파일, 아이콘, 이름, 설명, 묶음)
+    ('photo.html', '🪪', '증명사진 규격 맞추기', '여권·주민증·이력서·자격시험 규격으로 자르고, 용량 제한까지 맞춰요. 편의점 인화용 4×6 한 장도.', 'photo'),
+    ('shrink.html', '🗜️', '사진 용량 줄이기', '"200KB 이하" 같은 제한에 맞춰 여러 장을 한 번에 줄여요. 위치 정보도 같이 지워요.', 'photo'),
+    ('resize.html', '📐', '사진 크기·형식 바꾸기', '정확한 픽셀로 맞추거나 %로 줄이고, JPG·PNG·WEBP로 바꿔요. 여러 장 한 번에.', 'photo'),
+    ('merge.html', '🧩', '사진 이어붙이기', '여러 장을 세로·가로·바둑판으로 한 장에. 캡처 여러 장을 하나로 보낼 때.', 'photo'),
+    ('scan.html', '🧾', '서류 스캔하기', '비스듬히 찍은 서류 사진을 네 모서리 맞춰 반듯하게 펴고, 그림자를 지워 하얗게.', 'doc'),
+    ('hide.html', '🙈', '개인정보 가리기', '신분증·통장 사본의 주민번호를 가리고 "○○ 제출용" 워터마크를 넣어요.', 'doc'),
+    ('pdf.html', '📄', '사진 → PDF', '서류 사진 여러 장을 PDF 하나로. 신분증 앞뒤를 한 쪽에 넣을 수도 있어요.', 'doc'),
+    ('sign.html', '✍️', '전자서명 만들기', '손가락으로 쓰거나 종이 서명 사진에서 배경을 지워, 문서에 붙일 투명 서명 파일로.', 'doc'),
+    ('stamp.html', '🔴', '이름 도장 만들기', '이름을 넣으면 원형·사각 도장 이미지(투명 PNG)를 만들어요. 전자 문서용.', 'doc'),
+    ('count.html', '🔢', '글자 수 세기', '자기소개서·원서 글자 수를 공백 포함/제외·바이트로. 제한까지 남은 글자도.', 'text'),
 ]
+GROUPS = [('photo', '사진'), ('doc', '서류'), ('text', '글')]
 
 
 def build_index():
@@ -87,12 +99,12 @@ def build_index():
         ('휴대폰에서도 되나요?', '네. 아이폰·안드로이드 브라우저에서 바로 쓸 수 있고, 홈 화면에 추가하면 앱처럼 열려요.'),
         ('아이폰 사진(HEIC)이 안 열려요.', '사파리에서 열면 됩니다. 크롬에서는 사진 앱에서 공유할 때 "JPEG" 또는 "가장 호환성 높은"으로 보내 주세요.'),
     ]
-    cards = ''.join(f'<a class="tool" href="{h}"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></a>' for h, i, t, d in TOOLS)
+    cards = ''.join(f'<h2 class="grp">{gn}</h2><div class="tools">' + ''.join(f'<a class="tool" href="{h}"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></a>' for h, i, t, d, g in TOOLS if g == gk) + '</div>' for gk, gn in GROUPS)
     body = f'''<section class="hero band"><div class="wrap">
 <h1>사진·서류, 보내기 전에<br>내 폰에서 딱 맞게</h1>
-<p class="lead">원서 접수 사진 규격, "200KB 이하" 용량 제한, 신분증 사본 가리기, PDF로 묶기까지. 회원가입 없이, 사진을 어디에도 올리지 않고 끝내세요.</p>
+<p class="lead">원서 접수 사진 규격, "200KB 이하" 용량 제한, 신분증 사본 가리기, 서류 스캔, 전자서명·도장까지. 회원가입 없이, 사진을 어디에도 올리지 않고 끝내세요.</p>
 {PROMISE}
-<div class="tools">{cards}</div></div></section>
+<div id="all">{cards}</div></div></section>
 <div class="ad" data-slot="top"></div>
 <section class="band"><div class="wrap grid">
 <h2>왜 "안 올리는" 게 중요할까요</h2>
@@ -319,7 +331,7 @@ def build_info():
 def build_meta():
     cfg = {k: S.get(k) for k in ('adsenseClient', 'adsenseSlots')}
     open(os.path.join(ROOT, 'js', 'config.js'), 'w', encoding='utf-8', newline='\n').write(f'window.TT_CONFIG={json.dumps(cfg, ensure_ascii=False)};\n')
-    pri = lambda p: '1.0' if p == 'index.html' else '0.9' if '/' not in p and p.replace('.html', '') in ('photo', 'shrink', 'hide', 'pdf') else '0.6'
+    pri = lambda p: '1.0' if p == 'index.html' else '0.9' if any(t[0] == p for t in TOOLS) else '0.6'
     sm = ''.join(f'<url><loc>{URL}/{p.replace("index.html", "")}</loc><lastmod>{TODAY}</lastmod><priority>{pri(p)}</priority></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     host = URL.split('://', 1)[-1]
@@ -335,7 +347,7 @@ def build_meta():
     man = {"name": S['name'], "short_name": S['name'], "description": S['tagline'], "start_url": "./", "display": "standalone",
            "background_color": "#ffffff", "theme_color": "#d63d1a", "lang": "ko", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
     open(os.path.join(ROOT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1))
-    files = ['./'] + PAGES + ['css/app.css', 'js/config.js', 'js/common.js', 'js/photo.js', 'js/shrink.js', 'js/hide.js', 'js/pdf.js', 'icon.svg']
+    files = ['./'] + PAGES + ['css/app.css', 'js/config.js', 'js/common.js', 'icon.svg'] + [f'js/{t[0].replace(".html", ".js")}' for t in TOOLS]
     sw = f'''const V='r2s-{TODAY}';const F={json.dumps(files)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
@@ -344,6 +356,144 @@ e.respondWith(fetch(r).then(res=>{{const c=res.clone();caches.open(V).then(x=>x.
 '''
     open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8', newline='\n').write(sw)
     open(os.path.join(ROOT, 'icon.svg'), 'w', encoding='utf-8').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d63d1a"/><path d="M20 46V18h13a9 9 0 0 1 0 18H20m13 0 11 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def tool_page(path, title, h1, lead, work, qs, script, desc, fonts='', promise=True, note=''):
+    body = f'''<section class="band"><div class="wrap">
+<h1>{h1}</h1>
+<p class="mut" style="margin-top:8px">{lead} {PROMISE if promise else ''}</p>
+{work}</div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose">{note}<h2>자주 묻는 질문</h2>{faq_html(qs)}</div></section>'''
+    layout(path, title, desc, body, [script], [app_ld(h1, desc, path), faq_ld(qs)], fonts)
+
+
+def build_resize():
+    work = f'''<div class="work" style="margin-top:18px">
+<div>{DROP.format(ic='📐', t='사진을 끌어다 놓거나 눌러서 고르기', s='여러 장 한 번에 · JPG·PNG·WEBP', multi='multiple')}<div class="list" id="list" aria-live="polite"></div></div>
+<div class="panel">
+<label class="f">바꾸는 방법<select id="mode"><option value="w">가로 픽셀 정하기 (비율 유지)</option><option value="long">긴 쪽 픽셀 정하기 (비율 유지)</option><option value="wh">가로×세로 정확히</option><option value="pct">퍼센트(%)로</option></select></label>
+<div class="row"><label class="f" id="pw">가로(긴 쪽) 픽셀<input type="number" id="w" value="1080" min="1" step="1"></label>
+<label class="f" id="ph" hidden>세로 픽셀<input type="number" id="h" value="1080" min="1" step="1"></label>
+<label class="f" id="pp" hidden>퍼센트<input type="number" id="pct" value="50" min="1" max="400" step="1"></label></div>
+<div id="fitw" hidden><label class="f">비율이 다를 때<select id="fit"><option value="cover">꽉 채우고 넘치는 곳 자르기</option><option value="contain">다 보이게 넣고 여백 채우기</option><option value="stretch">늘려서 맞추기</option></select></label>
+<label class="small"><input type="checkbox" id="padw" checked> 여백은 흰색으로</label></div>
+<label class="f" style="margin-top:10px">파일 형식<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG (투명 유지)</option><option value="image/webp">WEBP (가장 작음)</option></select></label>
+<label class="f" id="qw">화질 <span class="mut" id="qv">90</span><input type="range" id="q" min="40" max="100" value="90"></label>
+<div class="btns"><button type="button" class="btn wide" id="all">모두 저장</button><button type="button" class="btn ghost wide" id="redo">바꾼 설정으로 다시 만들기</button></div>
+<p class="small mut" style="margin:10px 0 0">여러 장은 zip 하나로 저장돼요.</p></div></div>'''
+    qs = [('PNG를 JPG로 바꾸면 투명한 곳은요?', 'JPG는 투명을 지원하지 않아서 흰색으로 채워요. 투명을 유지하려면 PNG나 WEBP로 저장하세요.'),
+          ('인스타그램·블로그용 크기는?', '인스타그램은 가로 1080픽셀이 기준이에요. "가로 픽셀 정하기"에 1080을 넣으면 비율은 그대로 두고 맞춰요.'),
+          ('사진을 크게 키우면 선명해지나요?', '아니요. 크기만 커지고 흐려 보여요. 접수처가 최소 픽셀을 요구할 때만 키우세요.')]
+    tool_page('resize.html', '사진 크기 변경 · 픽셀 맞추기 · JPG PNG WEBP 변환 — Ready2Send', '사진 크기·형식 바꾸기', '정확한 픽셀로 맞추거나 비율대로 줄이고, 파일 형식도 바꿔요.', work, qs, 'resize.js',
+              '사진 크기를 픽셀·퍼센트로 바꾸고 JPG·PNG·WEBP로 변환하는 무료 도구. 여러 장을 한 번에, 서버 업로드 없이 내 기기에서 처리.')
+
+
+def build_merge():
+    work = f'''<div class="work" style="margin-top:18px">
+<div>{DROP.format(ic='🧩', t='사진을 끌어다 놓거나 눌러서 고르기', s='여러 장 · 넣은 순서대로 붙어요', multi='multiple')}
+<div id="pvw" hidden style="margin-top:14px"><div class="stage"><canvas id="pv" aria-label="이어붙인 미리보기"></canvas></div><p class="hint" id="pinfo"></p></div>
+<div class="list" id="list"></div></div>
+<div class="panel">
+<h3>붙이는 방향</h3><div class="chips" id="dir"><button type="button" class="chip" data-v="v" aria-pressed="true">⬇ 세로로</button><button type="button" class="chip" data-v="h" aria-pressed="false">➡ 가로로</button><button type="button" class="chip" data-v="grid" aria-pressed="false">▦ 바둑판</button></div>
+<label class="f" id="colsw" hidden style="margin-top:10px">한 줄에<select id="cols"><option value="2">2장</option><option value="3" selected>3장</option><option value="4">4장</option></select></label>
+<div class="row" style="margin-top:10px"><label class="f">결과 너비<select id="size"><option value="1080">1080px (SNS·카톡)</option><option value="1440">1440px</option><option value="2160">2160px (크게)</option><option value="720">720px (가볍게)</option></select></label>
+<label class="f">사이 간격<select id="gap"><option value="0">없음</option><option value="8">좁게</option><option value="24">넓게</option></select></label></div>
+<label class="f">간격·여백 색<select id="bg"><option value="#ffffff">흰색</option><option value="#000000">검정</option><option value="#f1f3f5">연회색</option></select></label>
+<div class="btns"><button type="button" class="btn wide" id="save">저장 (JPG)</button><button type="button" class="btn ghost wide" id="saveP">PNG로 저장</button></div>
+<div class="out" id="out" hidden aria-live="polite"></div></div></div>'''
+    qs = [('캡처 여러 장을 긴 한 장으로 만들려면?', '"세로로"를 고르고 간격을 "없음"으로 두면 대화 캡처처럼 이어진 한 장이 돼요.'),
+          ('순서를 바꾸려면?', '목록의 ↑ 단추로 앞으로 옮길 수 있어요.'),
+          ('바둑판은 사진이 잘리나요?', '네. 칸을 정사각형으로 꽉 채우려고 가운데를 기준으로 가장자리를 조금 잘라요. 자르지 않으려면 세로나 가로를 쓰세요.')]
+    tool_page('merge.html', '사진 이어붙이기 · 여러 장 한 장으로 합치기 — Ready2Send', '사진 이어붙이기', '여러 장을 세로·가로·바둑판으로 한 장에 붙여요.', work, qs, 'merge.js',
+              '사진·캡처 여러 장을 세로, 가로, 바둑판으로 한 장에 이어붙이는 무료 도구. 서버 업로드 없이 내 기기에서 처리.')
+
+
+def build_scan():
+    work = f'''<div class="work" style="margin-top:18px">
+<div>{DROP.format(ic='🧾', t='서류 사진을 끌어다 놓거나 눌러서 고르기', s='어두운 책상 위에 놓고 찍으면 종이를 자동으로 찾아요', multi='')}
+<div id="stage" hidden><div class="stage"><canvas id="cv" aria-label="노란 점 네 개를 종이 모서리로 끌어 맞추세요"></canvas></div>
+<p class="hint">노란 점 네 개를 종이의 네 모서리로 끌어 맞추세요.</p></div>
+<div id="resw" hidden style="margin-top:14px"><h3>결과 <span class="mut small" id="rinfo"></span></h3><div class="stage" style="background:#fff"><canvas id="res" aria-label="펴진 결과"></canvas></div></div></div>
+<div class="panel">
+<h3>1. 모서리 맞추기</h3><button type="button" class="chip" id="reset">사진 전체로</button>
+<h3>2. 결과 모양</h3>
+<div class="chips" id="modes"><button type="button" class="chip" data-m="clean" aria-pressed="true">✨ 선명하게</button><button type="button" class="chip" data-m="bw" aria-pressed="false">⚫ 흑백 스캔</button><button type="button" class="chip" data-m="color" aria-pressed="false">🎨 원래 색</button></div>
+<label class="f" style="margin-top:10px">종이 비율<select id="paper"><option value="a4">A4에 맞추기</option><option value="auto">찍힌 모양 그대로</option></select></label>
+<div class="btns"><button type="button" class="btn wide" id="go">반듯하게 펴기</button><button type="button" class="btn ghost wide" id="save">저장 (JPG)</button><button type="button" class="btn ghost wide" id="again">다른 사진</button></div>
+<div class="out" id="out" hidden aria-live="polite"></div></div></div>'''
+    qs = [('잘 나오게 찍는 법은?', '종이보다 어두운 책상 위에 놓고, 그림자가 지지 않게 위에서 찍으세요. 네 모서리가 모두 사진 안에 들어오면 돼요.'),
+          ('"선명하게"와 "흑백 스캔"은 뭐가 달라요?', '선명하게는 색은 살리고 종이 바탕만 하얗게 만들어요. 흑백 스캔은 글자만 또렷하게 남겨 팩스·복사본처럼 보여요.'),
+          ('여러 장을 한 파일로 보내려면?', '한 장씩 펴서 저장한 뒤, 사진 → PDF에서 묶으면 돼요.')]
+    tool_page('scan.html', '서류 스캔 앱 없이 · 사진을 스캔본처럼 반듯하게 — Ready2Send', '서류 스캔하기', '비스듬히 찍은 서류를 반듯하게 펴고, 그림자를 지워 스캔본처럼 만들어요.', work, qs, 'scan.js',
+              '휴대폰으로 찍은 서류 사진을 네 모서리 기준으로 반듯하게 펴고 그림자를 지워 스캔본처럼 만드는 무료 도구. 앱 설치·업로드 없음.')
+
+
+def build_sign():
+    work = '''<div class="work" style="margin-top:18px">
+<div><div class="stage" style="position:relative;background:#fff"><canvas id="pad" aria-label="여기에 서명하세요"></canvas>
+<p id="ph" style="position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#9aa0a6;pointer-events:none;font-size:18px">여기에 손가락이나 마우스로 서명하세요</p></div>
+<p class="hint">점선 위에 크게 쓰면 깔끔해요. 저장할 때 빈 곳은 자동으로 잘라요.</p></div>
+<div class="panel">
+<h3>펜</h3><div class="chips" id="pc"><button type="button" class="chip" data-c="#111111" aria-pressed="true">⚫ 검정</button><button type="button" class="chip" data-c="#1a3fb0" aria-pressed="false">🔵 파랑</button></div>
+<label class="f" style="margin-top:10px">굵기<input type="range" id="pw" min="2" max="14" value="5"></label>
+<div class="row"><button type="button" class="btn ghost" id="undo">되돌리기</button><button type="button" class="btn ghost" id="clear">모두 지우기</button></div>
+<h3>종이에 쓴 서명이 있다면</h3>
+<button type="button" class="btn ghost wide" id="imp">서명 사진 가져오기</button><input type="file" id="file" accept="image/*" hidden>
+<label class="f" id="thw" hidden style="margin-top:10px">배경 지우는 정도<input type="range" id="th" min="80" max="230" value="170"></label>
+<h3>저장</h3>
+<div class="btns"><button type="button" class="btn wide" id="savePng">투명 PNG 저장</button><button type="button" class="btn ghost wide" id="saveJpg">흰 배경 JPG 저장</button></div>
+<div class="out" id="out" hidden aria-live="polite"></div></div></div>'''
+    qs = [('PDF나 한글 문서에 어떻게 넣어요?', '투명 PNG로 저장한 뒤 문서 프로그램에서 그림으로 넣고 "글 앞으로"로 놓으면 서명만 보여요.'),
+          ('종이 서명 사진은 어떻게 찍어요?', '흰 종이에 검은 펜으로 크게 쓰고 그림자 없이 찍으세요. "배경 지우는 정도"를 움직여 종이 얼룩이 사라지게 맞추면 돼요.'),
+          ('이 서명이 법적으로 효력이 있나요?', '서명 이미지 자체는 손으로 한 서명을 옮긴 것일 뿐이에요. 계약 효력은 상대방과의 합의와 문서 종류에 따라 달라요. 공인 전자서명이 필요한 곳에는 쓸 수 없어요.')]
+    tool_page('sign.html', '전자서명 만들기 · 투명 서명 이미지 PNG — Ready2Send', '전자서명 만들기', '손으로 쓴 서명을 문서에 붙일 수 있는 투명 이미지로 만들어요.', work, qs, 'sign.js',
+              '손가락·마우스로 서명하거나 종이 서명 사진의 배경을 지워 투명 PNG 서명 이미지를 만드는 무료 도구. 서버 업로드 없음.', promise=True)
+
+
+def build_stamp():
+    work = '''<div class="work" style="margin-top:18px">
+<div><div class="stage" style="max-width:420px;margin:0 auto"><canvas id="cv" aria-label="도장 미리보기"></canvas></div>
+<p class="hint" style="text-align:center">글자는 오른쪽 줄부터 위→아래로 놓여요. 배경은 투명해요.</p></div>
+<div class="panel">
+<label class="f">이름 (1~4자)<input type="text" id="nm" value="홍길동" maxlength="4" autocomplete="off"></label>
+<label class="small"><input type="checkbox" id="in"> 끝에 "인" 붙이기</label>
+<h3>모양</h3><div class="chips" id="shape"><button type="button" class="chip" data-v="circle" aria-pressed="true">⚪ 원형</button><button type="button" class="chip" data-v="oval" aria-pressed="false">⬭ 타원</button><button type="button" class="chip" data-v="square" aria-pressed="false">⬜ 사각</button></div>
+<h3>글씨</h3><div class="chips" id="font"><button type="button" class="chip" data-v="serif" aria-pressed="true">명조</button><button type="button" class="chip" data-v="gothic" aria-pressed="false">굵은 고딕</button><button type="button" class="chip" data-v="brush" aria-pressed="false">붓글씨</button></div>
+<div class="row" style="margin-top:12px"><label class="f">색<select id="col"><option value="#d1251f">인주 빨강</option><option value="#b0161a">진한 빨강</option><option value="#1a3fb0">파랑</option><option value="#111111">검정</option></select></label>
+<label class="f">테두리<input type="range" id="bw" min="1.5" max="6" step=".5" value="3"></label></div>
+<label class="f">찍은 느낌<input type="range" id="rough" min="0" max="1" step=".1" value=".3"></label>
+<div class="btns"><button type="button" class="btn wide" id="save">도장 저장 (600px PNG)</button><button type="button" class="btn ghost wide" id="saveS">작게 저장 (300px)</button></div>
+<div class="out" id="out" hidden aria-live="polite"></div></div></div>'''
+    qs = [('인감도장 대신 쓸 수 있나요?', '아니요. 인감은 주민센터에 등록한 실물 도장이어야 해요. 이 도장 이미지는 견적서·영수증·내부 결재처럼 전자 문서에 이름 도장을 찍는 용도예요.'),
+          ('문서에 어떻게 찍어요?', '투명 PNG라서 한글·워드·PDF 편집기에서 그림으로 넣고 이름 옆에 겹쳐 놓으면 돼요.'),
+          ('글자 순서가 왜 이래요?', '전통 도장은 오른쪽 줄 위에서부터 읽어요. 세 글자면 성이 오른쪽 한 줄, 이름이 왼쪽 두 칸에 들어가요.')]
+    tool_page('stamp.html', '이름 도장 만들기 · 전자 도장 이미지 무료 — Ready2Send', '이름 도장 만들기', '이름을 넣으면 문서에 찍을 도장 이미지(투명 PNG)가 나와요.', work, qs, 'stamp.js',
+              '이름을 넣으면 원형·타원·사각 도장 이미지를 배경 투명 PNG로 만들어 주는 무료 전자 도장 만들기. 견적서·영수증·전자 문서용.',
+              fonts='&family=Noto+Serif+KR:wght@900&family=Black+Han+Sans&family=Nanum+Brush+Script', promise=False)
+
+
+def build_count():
+    work = '''<div class="work wl" style="margin-top:18px">
+<div><textarea id="ta" rows="16" placeholder="여기에 글을 붙여 넣거나 쓰세요. 쓴 글은 이 기기에만 저장돼요." style="width:100%;font:inherit;font-size:16px;line-height:1.7;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical;min-height:320px"></textarea>
+<div class="row" style="margin-top:8px" id="tidy"><button type="button" class="chip" data-t="sp">겹친 띄어쓰기 정리</button><button type="button" class="chip" data-t="nl">빈 줄 정리</button><button type="button" class="chip" data-t="join">줄바꿈 없애기</button><button type="button" class="chip" data-t="quote">따옴표 통일</button></div>
+<div class="row" style="margin-top:8px"><button type="button" class="btn" id="copy">글 복사</button><button type="button" class="btn ghost" id="wipe">모두 지우기</button></div></div>
+<div class="panel">
+<div class="cnt"><div><span>공백 포함</span><b id="cAll">0</b></div><div><span>공백 제외</span><b id="cNo">0</b></div>
+<div><span>바이트 (한글 2)</span><b id="cB2">0</b></div><div><span>바이트 (UTF-8)</span><b id="cB3">0</b></div>
+<div><span>단어</span><b id="cW">0</b></div><div><span>문단</span><b id="cP">0</b></div>
+<div><span>원고지 (200자)</span><b id="cPg">0</b></div><div><span>읽는 시간</span><b id="cT">0분</b></div></div>
+<h3>글자 수 제한</h3>
+<div class="chips" id="chips"><button type="button" class="chip" data-l="500" data-b="all">500자</button><button type="button" class="chip" data-l="1000" data-b="all">1000자</button><button type="button" class="chip" data-l="1500" data-b="all">1500자</button><button type="button" class="chip" data-l="2000" data-b="b2">2000바이트</button></div>
+<div class="row" style="margin-top:10px"><label class="f">제한<input type="number" id="lim" value="" min="0" placeholder="없음"></label>
+<label class="f">기준<select id="basis"><option value="all">공백 포함</option><option value="nosp">공백 제외</option><option value="b2">바이트 (한글 2)</option><option value="b3">바이트 (UTF-8)</option></select></label></div>
+<div id="limw" hidden><div style="height:10px;border-radius:99px;background:var(--line);overflow:hidden"><div id="bar" style="height:100%;width:0"></div></div><p class="small" id="left" style="margin:8px 0 0" aria-live="polite"></p></div>
+</div></div>'''
+    qs = [('자기소개서는 어떤 기준으로 세요?', '대부분 "공백 포함"이에요. 일부 채용 사이트는 바이트로 세는데, 이때는 한글 한 글자를 2바이트로 치는 곳이 많아요. 지원하는 사이트의 안내를 꼭 확인하세요.'),
+          ('줄바꿈도 글자로 세나요?', '이 도구의 "공백 포함"은 줄바꿈을 빼고 세요. 바이트(한글 2)는 줄바꿈을 2바이트로 쳐요. 사이트마다 달라서 여유를 두고 쓰는 게 안전해요.'),
+          ('쓴 글이 어디 저장되나요?', '지금 쓰는 브라우저에만 저장돼요. 다른 사람이 볼 수 없고, "모두 지우기"를 누르면 사라져요.')]
+    note = '<div class="note">이 페이지는 글자 수만 세요. 맞춤법은 <a href="https://nara-speller.co.kr/speller/" rel="noopener" target="_blank">바른 한국어 맞춤법 검사기</a> 같은 곳에서 따로 확인하세요.</div>'
+    tool_page('count.html', '글자 수 세기 · 자기소개서 공백 포함/제외 · 바이트 — Ready2Send', '글자 수 세기', '자기소개서·원서 글자 수를 공백 포함/제외, 바이트로 바로 세요.', work, qs, 'count.js',
+              '자기소개서·원서 글자 수 세기. 공백 포함·제외, 바이트(한글 2/UTF-8), 원고지 매수, 제한까지 남은 글자를 바로 보여 주는 무료 도구.', promise=False, note=note)
 
 
 def build_og():
@@ -365,5 +515,6 @@ def build_og():
     im.save(out, optimize=True)
 
 
-build_og(); build_index(); build_photo(); build_shrink(); build_hide(); build_pdf(); build_guides(); build_info(); build_meta()
+build_og(); build_index(); build_photo(); build_shrink(); build_hide(); build_pdf()
+build_resize(); build_merge(); build_scan(); build_sign(); build_stamp(); build_count(); build_guides(); build_info(); build_meta()
 print(f'{len(PAGES)} pages built')
