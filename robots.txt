@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ssayuz.github.io/ready2send/sitemap.xml
+Sitemap: https://ready2send.pe.kr/sitemap.xml
