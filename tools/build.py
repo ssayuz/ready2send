@@ -323,16 +323,19 @@ def build_meta():
     sm = ''.join(f'<url><loc>{URL}/{p.replace("index.html", "")}</loc><lastmod>{TODAY}</lastmod><priority>{pri(p)}</priority></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     host = URL.split('://', 1)[-1]
-    if not host.endswith('example.com'):  # GitHub Pages 사용자 도메인
-        open(os.path.join(ROOT, 'CNAME'), 'w', encoding='utf-8').write(host + '\n')
+    cname = os.path.join(ROOT, 'CNAME')
+    if '/' not in host and not host.endswith(('example.com', 'github.io')):  # GitHub Pages 사용자 도메인
+        open(cname, 'w', encoding='utf-8').write(host + '\n')
+    elif os.path.exists(cname):
+        os.remove(cname)
     open(os.path.join(ROOT, '.nojekyll'), 'w').close()
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
     pub = S.get('adsenseClient', '').replace('ca-', '')
     open(os.path.join(ROOT, 'ads.txt'), 'w', encoding='utf-8').write(f'google.com, {pub}, DIRECT, f08c47fec0942fa0\n' if pub else '# 애드센스 승인 후 site.json에 adsenseClient를 넣고 build하면 채워집니다\n')
-    man = {"name": S['name'], "short_name": S['name'], "description": S['tagline'], "start_url": "/", "display": "standalone",
-           "background_color": "#ffffff", "theme_color": "#d63d1a", "lang": "ko", "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+    man = {"name": S['name'], "short_name": S['name'], "description": S['tagline'], "start_url": "./", "display": "standalone",
+           "background_color": "#ffffff", "theme_color": "#d63d1a", "lang": "ko", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
     open(os.path.join(ROOT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1))
-    files = ['/'] + ['/' + p for p in PAGES] + ['/css/app.css', '/js/config.js', '/js/common.js', '/js/photo.js', '/js/shrink.js', '/js/hide.js', '/js/pdf.js', '/icon.svg']
+    files = ['./'] + PAGES + ['css/app.css', 'js/config.js', 'js/common.js', 'js/photo.js', 'js/shrink.js', 'js/hide.js', 'js/pdf.js', 'icon.svg']
     sw = f'''const V='r2s-{TODAY}';const F={json.dumps(files)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});

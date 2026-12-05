@@ -125,5 +125,6 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
   }
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+  const me = document.currentScript && document.currentScript.src;
+  if (me && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(new URL('../sw.js', me)).catch(() => {});
 })();
