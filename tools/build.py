@@ -50,7 +50,8 @@ def layout(path, title, desc, body, scripts=(), ld=None, fonts=''):
 {donate}
 <footer class="foot"><div class="wrap">
 <nav><a href="{up}about.html">소개</a><a href="{up}privacy.html">개인정보처리방침</a><a href="{up}terms.html">이용약관</a><a href="{up}contact.html">문의</a></nav>
-<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다. © {date.today().year} {S['name']}</p>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 {html.escape(S.get('owner',''))} · 문의 <a href="mailto:{S.get('email','')}">{S.get('email','')}</a> · © {date.today().year} {S['name']}</p>
 </div></footer>
 <script src="{up}js/config.js"></script><script src="{up}js/common.js"></script>{''.join(f'<script src="{up}js/{s}"></script>' for s in scripts)}
 </body></html>'''
@@ -85,6 +86,7 @@ TOOLS = [  # (파일, 아이콘, 이름, 설명, 묶음)
     ('crop.html', '✂️', '사진 자르기·돌리기', '1:1, 16:9, 3:4 같은 비율로 자르고, 돌리고, 뒤집어요. 화질은 그대로.', 'photo'),
     ('merge.html', '🧩', '사진 이어붙이기', '여러 장을 세로·가로·바둑판으로 한 장에. 캡처 여러 장을 하나로 보낼 때.', 'photo'),
     ('mark.html', '💧', '워터마크 넣기', '가게 이름·블로그 주소·로고를 여러 사진에 한 번에. 중고거래·쇼핑몰 사진 보호.', 'photo'),
+    ('adjust.html', '🌤️', '사진 밝기·색 보정', '어둡거나 누렇게 나온 사진을 밝기·대비·채도·색온도로 바로잡아요. 자동 보정도.', 'photo'),
     ('exif.html', '📍', '사진 위치 정보 확인·지우기', '사진에 숨어 있는 촬영 위치·날짜·기기 정보를 보고, 화질 손실 없이 지워요.', 'photo'),
     ('scan.html', '🧾', '서류 스캔하기', '비스듬히 찍은 서류 사진을 네 모서리 맞춰 반듯하게 펴고, 그림자를 지워 하얗게.', 'doc'),
     ('hide.html', '🙈', '개인정보 가리기', '신분증·통장 사본의 주민번호를 가리고 "○○ 제출용" 워터마크를 넣어요.', 'doc'),
@@ -96,6 +98,10 @@ TOOLS = [  # (파일, 아이콘, 이름, 설명, 묶음)
     ('count.html', '🔢', '글자 수 세기', '자기소개서·원서 글자 수를 공백 포함/제외·바이트로. 제한까지 남은 글자도.', 'text'),
     ('mask.html', '🔏', '글 속 개인정보 가리기', '붙여 넣은 글에서 주민번호·전화번호·계좌·이메일을 찾아 자동으로 *** 처리해요.', 'text'),
     ('date.html', '📅', '만 나이·D-day 계산기', '만 나이, D-day, 두 날짜 사이 기간, 며칠 뒤 날짜를 한곳에서.', 'text'),
+    ('diff.html', '🔍', '글 비교하기', '두 글에서 바뀐 곳을 색으로. 자기소개서 첨삭, 계약서 수정본 비교에.', 'text'),
+    ('pct.html', '➗', '퍼센트·할인·부가세 계산기', '몇 %인지, 몇 % 올랐는지, 할인가·부가세까지 한 화면에서.', 'text'),
+    ('area.html', '🏠', '평수 계산기', '㎡ ↔ 평 바꾸기, 방 크기 계산, 아파트 전용면적별 평수 표.', 'text'),
+    ('pw.html', '🔑', '비밀번호 만들기', '추측하기 어려운 랜덤 비밀번호를 기기 안에서 바로. 길이·글자 종류 선택.', 'text'),
 ]
 GROUPS = [('photo', '사진'), ('doc', '서류·PDF'), ('text', '글·계산')]
 
@@ -397,33 +403,80 @@ def build_guides():
 
 
 def build_info():
-    mail = S.get('email') or '(문의 이메일을 data/site.json에 넣어 주세요)'
+    mail, owner, name = S.get('email', ''), S.get('owner', ''), S['name']
+    m = f'<a href="mailto:{html.escape(mail)}">{html.escape(mail)}</a>' if mail else '(문의 이메일 미등록)'
     pages = {
-        'about.html': ('소개', f'''<p>{S['name']}는 원서·서류를 낼 때마다 부딪히는 "사진 규격", "용량 제한", "신분증 사본", "PDF 하나로 제출" 같은 문제를 한곳에서 해결하려고 만든 무료 도구 모음입니다. 지금 {len(TOOLS)}가지 도구와 {len(GUIDES)}편의 안내 글이 있어요.</p>
+        'about.html': ('소개', f'''<p>{name}는 원서·서류를 낼 때마다 부딪히는 "사진 규격", "용량 제한", "신분증 사본", "PDF 하나로 제출" 같은 문제를 한곳에서 해결하려고 만든 무료 도구 모음입니다. 지금 {len(TOOLS)}가지 도구와 {len(GUIDES)}편의 안내 글이 있어요.</p>
 <h2>원칙 세 가지</h2>
-<ol><li><b>파일을 서버로 보내지 않습니다.</b> 사진·PDF·글은 모두 이용자의 브라우저 안에서 처리되고, 우리는 파일을 받거나 저장하는 서버를 두지 않습니다. 페이지를 연 뒤 인터넷을 끊어도 도구가 그대로 작동하는 것으로 확인할 수 있어요.</li>
+<ol><li><b>파일을 서버로 보내지 않습니다.</b> 사진·PDF·글은 모두 이용자의 브라우저 안에서 처리되고, 운영자는 파일을 받거나 저장하는 서버를 두지 않습니다. 페이지를 연 뒤 인터넷을 끊어도 도구가 그대로 작동하는 것으로 확인할 수 있어요.</li>
 <li><b>회원가입·설치가 없습니다.</b> 휴대폰과 컴퓨터 브라우저에서 바로 쓰고, 원하면 홈 화면에 추가해 앱처럼 쓸 수 있어요.</li>
 <li><b>쉬운 말로 안내합니다.</b> 규격과 기준은 공개된 자료를 바탕으로 정리하되, 제출처마다 다를 수 있다는 점을 늘 함께 알려 드려요.</li></ol>
-<h2>만든 사람</h2>
-<p>개인 개발자 <b>ssayuz</b>가 만들고 운영해요. 소스 코드는 <a href="https://github.com/ssayuz/ready2send" rel="noopener">GitHub</a>에 공개되어 있어, 파일을 어디로도 보내지 않는다는 점을 누구나 확인할 수 있어요.</p>
-<p>운영비(도메인·호스팅)는 광고와 이용자 후원으로 충당합니다. 필요한 도구나 고칠 점이 있으면 <a href="contact.html">문의</a>로 알려 주세요.</p>'''),
-        'privacy.html': ('개인정보처리방침', f'''<p>시행일: {TODAY}</p>
-<h2>1. 사진·파일</h2><p>이용자가 넣은 사진과 파일은 이용자 기기의 브라우저 안에서만 처리되며, 운영자 서버를 포함해 어떤 곳으로도 전송·저장되지 않습니다.</p>
-<h2>2. 수집하는 정보</h2><p>회원가입이 없으며 이름·연락처 등 개인정보를 수집하지 않습니다. 문의 메일을 보내는 경우 답장을 위해 이메일 주소를 사용하고, 답변 후 지체 없이 삭제합니다.</p>
-<h2>3. 광고와 쿠키</h2><p>이 사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google 등 제3자 공급업체는 쿠키를 사용해 이용자의 이전 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</p>
-<h2>4. 접속 기록</h2><p>호스팅 업체(Cloudflare 등)가 보안과 운영을 위해 접속 IP·시간 등 기본 로그를 일시적으로 처리할 수 있습니다.</p>
-<h2>5. 이 브라우저에 남는 것</h2><p>글자 수 세기에 쓴 글은 다음에 이어 쓸 수 있도록 이용자의 브라우저 저장소(localStorage)에만 저장되며, "모두 지우기"로 지울 수 있습니다. 홈 화면 추가·오프라인 사용을 위해 페이지 파일을 브라우저에 저장(서비스 워커 캐시)할 수 있습니다.</p>
-<h2>6. 문의</h2><p><a href="contact.html">문의 페이지</a>를 이용해 주세요.</p>'''),
-        'terms.html': ('이용약관', f'''<p>시행일: {TODAY}</p>
-<p>1. {S['name']}의 모든 도구는 무료로 제공되며, 결과물의 사용 책임은 이용자에게 있습니다.</p>
-<p>2. 증명사진 규격 등 안내 정보는 일반적인 기준이며, 실제 제출처의 기준과 다를 수 있습니다. 제출 전 반드시 제출처의 공고·안내를 확인해 주세요.</p>
-<p>3. 타인의 사진·신분증을 무단으로 편집하거나 위조·변조 목적으로 사용해서는 안 됩니다.</p>
-<p>4. 서비스 내용은 예고 없이 바뀌거나 중단될 수 있습니다.</p>'''),
-        'contact.html': ('문의', f'''<p>오류 제보, 필요한 도구·규격 추가 요청, 제휴 문의를 받아요.</p>
-<ul><li><b>GitHub 이슈</b>: <a href="https://github.com/ssayuz/ready2send/issues" rel="noopener">github.com/ssayuz/ready2send/issues</a> (공개 게시판이라 개인정보는 쓰지 마세요)</li>
-{f'<li><b>이메일</b>: {html.escape(S["email"])}</li>' if S.get('email') else ''}</ul>
-<p>보통 일주일 안에 답하거나 고쳐 둬요.</p>
-<p class="mut">사진이나 신분증 파일은 보내지 마세요. 문제가 된 규격(예: "○○시험 원서 사진, 200KB 이하 413×531")만 적어 주시면 됩니다.</p>'''),
+<h2>운영자</h2>
+<div class="tbl"><table><tr><th style="width:8em">운영자</th><td>{html.escape(owner)} (ssayuz)</td></tr><tr><th>이메일</th><td>{m}</td></tr>
+<tr><th>소스 코드</th><td><a href="https://github.com/ssayuz/ready2send" rel="noopener">github.com/ssayuz/ready2send</a></td></tr></table></div>
+<p>소스 코드가 공개되어 있어, 파일을 어디로도 보내지 않는다는 점을 누구나 확인할 수 있어요. 운영비(도메인·호스팅)는 광고와 이용자 후원으로 충당합니다. 필요한 도구나 고칠 점이 있으면 <a href="contact.html">문의</a>로 알려 주세요.</p>'''),
+
+        'privacy.html': ('개인정보처리방침', f'''<p>{name}(이하 "사이트")를 운영하는 {html.escape(owner)}(이하 "운영자")는 「개인정보 보호법」 등 관련 법령을 지키며, 이용자의 개인정보를 보호하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+<p class="mut small">시행일: 2026-12-05</p>
+<h2>제1조 (사진·파일·글의 처리)</h2>
+<p>사이트의 모든 도구(증명사진, 용량 줄이기, 개인정보 가리기, PDF, 서명·도장, 글자 수 세기 등)는 이용자가 넣은 사진·PDF·글을 <b>이용자 기기의 브라우저 안에서만</b> 처리합니다. 이 파일과 글은 운영자의 서버를 포함해 어떤 곳으로도 전송되지 않으며, 운영자는 이를 열람·수집·저장하지 않습니다.</p>
+<h2>제2조 (처리하는 개인정보 항목과 목적)</h2>
+<p>사이트는 회원가입이 없으며, 도구 이용을 위해 이름·연락처 등 개인정보를 요구하지 않습니다. 다만 다음의 경우에 한해 개인정보를 처리합니다.</p>
+<div class="tbl"><table><tr><th>구분</th><th>항목</th><th>목적</th><th>보유 기간</th></tr>
+<tr><td>이메일 문의</td><td>이메일 주소, 이름(적은 경우), 문의 내용</td><td>문의 확인과 답변</td><td>답변 완료 후 1년 이내 파기 (분쟁이 있으면 해결 시까지)</td></tr>
+<tr><td>자동 생성 정보</td><td>접속 IP, 접속 시각, 브라우저 종류 (호스팅 업체 기록)</td><td>사이트 보안·장애 대응</td><td>호스팅 업체의 보관 정책에 따름</td></tr>
+<tr><td>광고 쿠키</td><td>쿠키, 광고 식별자</td><td>광고 게재·측정 (애드센스 사용 시)</td><td>이용자가 삭제하거나 쿠키 만료 시까지</td></tr></table></div>
+<h2>제3조 (개인정보의 제3자 제공)</h2>
+<p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요청하는 경우는 예외로 합니다.</p>
+<h2>제4조 (처리 위탁 및 외부 서비스)</h2>
+<div class="tbl"><table><tr><th>업체</th><th>내용</th></tr>
+<tr><td>GitHub, Inc. (GitHub Pages)</td><td>사이트 파일 호스팅. 접속 기록을 보안 목적으로 처리할 수 있음</td></tr>
+<tr><td>Google LLC (Google Fonts)</td><td>글꼴 파일 제공. 글꼴을 내려받을 때 접속 IP가 Google에 전달될 수 있음</td></tr>
+<tr><td>Google LLC (애드센스, 사용 시)</td><td>광고 게재. 쿠키를 이용해 맞춤 광고를 보여 줄 수 있음</td></tr></table></div>
+<h2>제5조 (광고와 쿠키)</h2>
+<p>사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google을 비롯한 제3자 공급업체는 쿠키를 사용하여 이용자가 이 사이트나 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용하여 이용자의 방문 기록에 근거한 광고를 게재할 수 있습니다.</p>
+<p>이용자는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있고, <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>에서 제3자 공급업체의 맞춤 광고 쿠키를 끌 수 있습니다. 브라우저 설정에서 쿠키 저장을 거부할 수도 있으며, 이 경우에도 사이트의 도구는 모두 정상적으로 쓸 수 있습니다.</p>
+<h2>제6조 (이용자 기기에 저장되는 정보)</h2>
+<p>글자 수 세기 도구에 쓴 글은 다음에 이어 쓸 수 있도록 이용자 브라우저의 저장소(localStorage)에만 저장되며 운영자에게 전송되지 않습니다. "모두 지우기"를 누르거나 브라우저의 사이트 데이터를 지우면 삭제됩니다. 또한 홈 화면 추가·오프라인 사용을 위해 사이트 파일(HTML·CSS·스크립트)을 브라우저에 저장(서비스 워커 캐시)할 수 있습니다.</p>
+<h2>제7조 (개인정보의 파기)</h2>
+<p>보유 기간이 지나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
+<h2>제8조 (정보주체의 권리)</h2>
+<p>이용자는 운영자가 처리하는 자신의 개인정보(문의 메일 등)에 대해 열람·정정·삭제·처리 정지를 요구할 수 있습니다. 아래 이메일로 요청하면 지체 없이 처리합니다.</p>
+<h2>제9조 (안전성 확보 조치)</h2>
+<p>운영자는 사진·파일을 서버로 받지 않는 구조로 사이트를 만들어 유출 위험 자체를 줄였습니다. 사이트는 HTTPS로 암호화되어 전송되며, 문의 메일은 운영자만 열람합니다.</p>
+<h2>제10조 (개인정보 보호책임자)</h2>
+<div class="tbl"><table><tr><th style="width:8em">성명</th><td>{html.escape(owner)}</td></tr><tr><th>직위</th><td>운영자</td></tr><tr><th>이메일</th><td>{m}</td></tr></table></div>
+<p>개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에도 문의할 수 있습니다.</p>
+<h2>제11조 (방침의 변경)</h2>
+<p>이 방침이 바뀌면 시행 7일 전부터 이 페이지에 알립니다.</p>'''),
+
+        'terms.html': ('이용약관', f'''<p class="mut small">시행일: 2026-12-05</p>
+<h2>제1조 (목적)</h2><p>이 약관은 {html.escape(owner)}(이하 "운영자")가 운영하는 {name}(이하 "사이트")의 이용 조건과 절차, 운영자와 이용자의 권리·의무를 정합니다.</p>
+<h2>제2조 (서비스 내용)</h2><p>사이트는 증명사진 규격 맞추기, 사진 용량·크기 바꾸기, 개인정보 가리기, PDF 만들기·합치기·나누기, 전자서명·도장 이미지, QR 코드, 글자 수 세기, 날짜 계산 등 도구와 관련 안내 글을 무료로 제공합니다. 모든 파일 처리는 이용자 기기의 브라우저 안에서 이루어집니다.</p>
+<h2>제3조 (약관의 효력과 변경)</h2><p>이 약관은 사이트에 게시함으로써 효력이 생깁니다. 운영자는 관련 법령을 어기지 않는 범위에서 약관을 바꿀 수 있으며, 바뀐 약관은 시행 7일 전부터 이 페이지에 알립니다.</p>
+<h2>제4조 (이용자의 의무)</h2>
+<p>이용자는 다음 행위를 해서는 안 됩니다.</p>
+<ol><li>타인의 사진·신분증·서류를 당사자의 동의 없이 편집하거나 사용하는 행위</li>
+<li>공문서·사문서·신분증·도장·서명을 위조·변조하거나 이를 돕는 행위</li>
+<li>만든 도장·서명 이미지를 본인이 아닌 사람의 것으로 쓰거나, 인감 등 법적 효력이 필요한 곳에 속여 쓰는 행위</li>
+<li>사이트의 정상적인 운영을 방해하는 행위</li></ol>
+<h2>제5조 (결과물과 책임)</h2>
+<p>도구로 만든 결과물의 권리와 사용 책임은 이용자에게 있습니다. 증명사진 규격, 글자 수 기준, 나이 계산 기준 등 안내 정보는 일반적인 기준이며 실제 제출처의 기준과 다를 수 있으므로, 제출 전 반드시 제출처의 공고·안내를 확인해야 합니다.</p>
+<p>운영자는 무료로 제공하는 서비스와 관련하여 고의 또는 중대한 과실이 없는 한, 결과물의 반려·오류·데이터 손실 등으로 생긴 손해에 대해 책임을 지지 않습니다. 이용자는 원본 파일을 따로 보관해야 합니다.</p>
+<h2>제6조 (서비스의 변경·중단)</h2><p>운영자는 사이트의 도구와 내용을 바꾸거나, 운영상·기술상 필요에 따라 서비스를 중단할 수 있습니다.</p>
+<h2>제7조 (광고)</h2><p>사이트에는 운영비 마련을 위해 광고가 게재될 수 있습니다. 광고를 통해 이루어지는 거래는 이용자와 광고주 사이의 일이며, 운영자는 이에 관여하지 않습니다.</p>
+<h2>제8조 (저작권)</h2><p>사이트의 글·디자인·코드에 대한 권리는 운영자에게 있습니다. 소스 코드는 GitHub에 공개되어 있으며, 사이트에 포함된 외부 라이브러리(pdf-lib 등)는 각 라이선스를 따릅니다.</p>
+<h2>제9조 (분쟁 해결)</h2><p>이 약관과 관련한 분쟁은 대한민국 법을 따르며, 분쟁이 생기면 운영자와 이용자가 성실히 협의하여 해결합니다.</p>
+<h2>문의</h2><p>약관에 대한 문의: {m}</p>'''),
+
+        'contact.html': ('문의', f'''<p>오류 제보, 필요한 도구·규격 추가 요청, 광고·제휴 문의를 받습니다.</p>
+<div class="tbl"><table><tr><th style="width:8em">운영자</th><td>{html.escape(owner)}</td></tr>
+<tr><th>이메일</th><td>{m}</td></tr>
+<tr><th>GitHub 이슈</th><td><a href="https://github.com/ssayuz/ready2send/issues" rel="noopener">github.com/ssayuz/ready2send/issues</a> <span class="mut small">(공개 게시판이라 개인정보는 쓰지 마세요)</span></td></tr></table></div>
+<h2>이렇게 보내 주시면 빨리 해결돼요</h2>
+<ul><li>어떤 도구에서, 무엇을 하다가, 어떤 문제가 생겼는지</li><li>쓰는 기기와 브라우저 (예: 아이폰 사파리, 갤럭시 크롬, 윈도 엣지)</li><li>새 규격 요청이라면 제출처와 안내 문구 (예: "○○시험 원서 사진, 200KB 이하 413×531")</li></ul>
+<p class="note"><b>사진·신분증·서류 파일은 보내지 마세요.</b> 문제를 확인하는 데 실제 개인 파일은 필요하지 않아요.</p>
+<p>보통 일주일 안에 답장하거나 고쳐 둡니다.</p>'''),
     }
     for f, (t, b) in pages.items():
         layout(f, f'{t} — Ready2Send', f"{S['name']} {t}", f'<section class="band"><div class="wrap prose"><h1>{t}</h1><div style="margin-top:16px">{b}</div></div></section>')
@@ -496,6 +549,16 @@ HOWTO = {
                    ['채용 사이트마다 세는 방법이 달라요. 대부분 공백 포함이지만, 바이트로 세는 곳은 한글을 2바이트 또는 3바이트로 쳐요. 쓴 글은 이 브라우저에만 저장돼 다음에 열어도 이어서 쓸 수 있어요.']),
     'date.html': (['만 나이는 생년월일과 기준일을 넣어요.', 'D-day는 목표 날짜를 고르면 남은 날이 나와요.', '두 날짜 사이 기간이나 며칠 뒤 날짜도 바로 계산해요.'],
                   ['2023년 6월 28일부터 법령과 계약서의 나이는 원칙적으로 만 나이로 셉니다. 만 나이는 생일이 지나야 한 살이 늘고, 연 나이는 해가 바뀌면 늘어요. 사귄 날·입사일처럼 첫날을 1일로 세려면 "당일 포함"을 켜세요.']),
+    'adjust.html': (['보정할 사진을 넣어요.', '먼저 "자동 보정"을 눌러 보고, 밝기·대비·채도·색온도를 조금씩 움직여요.', '"누르는 동안 원본"을 누르고 있으면 보정 전과 비교할 수 있어요.', '"보정한 사진 저장"을 눌러요. 원래 크기 그대로 저장돼요.'],
+                    ['실내 형광등 아래서 찍은 사진은 푸르게, 백열등 아래서는 누렇게 나와요. 색온도를 반대쪽으로 옮기면 흰 종이가 하얗게 돌아와요. 중고거래 사진은 밝기 +10~20, 채도 +10 정도면 실물과 비슷하게 보여요.']),
+    'pw.html': (['길이를 정해요. 중요한 계정은 16자 이상이 좋아요.', '넣을 글자 종류를 고르면 후보 다섯 개가 바로 만들어져요.', '마음에 드는 것을 "복사"해서 쓰고, 비밀번호 관리 앱에 저장해요.'],
+                ['좋은 비밀번호는 길고, 사이트마다 달라야 해요. 한 곳에서 새어 나간 비밀번호로 다른 사이트에 로그인을 시도하는 공격이 흔하기 때문이에요. 외우기 어려우면 휴대폰·브라우저의 비밀번호 관리 기능에 저장하세요.']),
+    'pct.html': (['필요한 계산 칸을 찾아 숫자를 넣어요.', '숫자를 바꾸면 결과가 바로 바뀌어요.'],
+                 ['증감률은 (나중 값 − 처음 값) ÷ 처음 값 × 100이에요. 50% 내린 값을 원래대로 되돌리려면 50%가 아니라 100%를 올려야 하는 것처럼, 오른 비율과 내린 비율은 대칭이 아니에요.']),
+    'area.html': (['㎡나 평 중 아는 쪽에 숫자를 넣으면 다른 쪽이 바로 바뀌어요.', '방 크기를 알면 가로·세로를 미터로 넣어요.', '아파트는 아래 표에서 전용면적별 평수를 확인해요.'],
+                  ['1평은 사방 6자(약 1.818m) 정사각형 넓이로, 400/121㎡예요. 집 광고와 계약서에는 ㎡가 법정 단위라 함께 쓰이고, 아파트의 "34평형" 같은 말은 공용면적까지 더한 공급면적 기준이에요.']),
+    'diff.html': (['왼쪽에 원래 글, 오른쪽에 고친 글을 붙여 넣어요.', '아래에 더한 곳은 초록, 지운 곳은 빨간 줄로 표시돼요.', '긴 글은 "줄 단위"로 먼저 보고, 자세히 볼 땐 "글자 단위"로 바꿔요.'],
+                  ['한국어는 조사·어미가 붙어서 낱말 단위보다 글자 단위가 더 정확하게 차이를 보여 줘요. ↵ 표시는 줄바꿈이 더해지거나 지워진 곳이에요.']),
 }
 
 
@@ -774,6 +837,95 @@ def build_pdfedit():
               'PDF 여러 개를 하나로 합치고, 쪽마다 나누고, 원하는 쪽만 뽑고, 쪽을 돌리거나 빼는 무료 PDF 편집 도구. 파일을 서버에 올리지 않아요.')
 
 
+def build_adjust():
+    work = f'''<div class="work" style="margin-top:18px">
+<div>{DROP.format(ic='🌤️', t='사진을 끌어다 놓거나 눌러서 고르기', s='JPG·PNG·WEBP', multi='')}
+<div id="stage" hidden style="margin-top:14px"><div class="stage"><canvas id="cv" aria-label="보정 미리보기"></canvas></div><p class="hint" id="info"></p></div></div>
+<div class="panel">
+<div class="row"><button type="button" class="chip" id="auto" aria-pressed="false">✨ 자동 보정</button><button type="button" class="chip" id="orig">👁 누르는 동안 원본</button></div>
+<label class="f" style="margin-top:12px">밝기 <span class="mut" id="brv">0</span><input type="range" id="br" min="-100" max="100" value="0"></label>
+<label class="f">대비 <span class="mut" id="ctv">0</span><input type="range" id="ct" min="-100" max="100" value="0"></label>
+<label class="f">채도 <span class="mut" id="satv">0</span><input type="range" id="sat" min="-100" max="100" value="0"></label>
+<label class="f">색온도 (차갑게 ↔ 따뜻하게) <span class="mut" id="wmv">0</span><input type="range" id="wm" min="-100" max="100" value="0"></label>
+<label class="small"><input type="checkbox" id="bw"> 흑백으로</label>
+<div class="btns"><button type="button" class="btn wide" id="save">보정한 사진 저장</button><button type="button" class="btn ghost wide" id="reset">처음으로</button></div></div></div>'''
+    qs = [('어두운 사진이 밝아지나요?', '"자동 보정"을 누르면 가장 어두운 곳과 밝은 곳을 기준으로 밝기 범위를 넓혀 줘요. 그다음 밝기·대비를 조금씩 올려 보세요. 너무 어두운 곳은 잡티가 보일 수 있어요.'),
+          ('증명사진에 써도 되나요?', '밝기·색 정도의 가벼운 보정은 괜찮지만, 여권처럼 기준이 엄격한 사진은 실제와 다르게 보이면 반려될 수 있어요.'),
+          ('화질이 떨어지나요?', '원래 크기 그대로 다시 저장해요. JPG는 높은 화질(92)로 저장해서 눈으로는 차이가 거의 없어요.')]
+    tool_page('adjust.html', '사진 밝기 조절 · 대비 · 채도 · 색온도 보정 — Ready2Send', '사진 밝기·색 보정', '어둡거나 누렇게 나온 사진을 밝기·대비·채도·색온도로 바로잡아요.', work, qs, 'adjust.js',
+              '어둡게 나온 사진을 밝게, 누런 사진을 하얗게. 밝기·대비·채도·색온도·자동 보정·흑백을 무료로, 사진을 서버에 올리지 않고 처리해요.')
+
+
+def build_pw():
+    work = '''<div class="work wl" style="margin-top:18px">
+<div><div class="list" id="list" aria-live="polite"></div>
+<div style="height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px"><div id="bar"></div></div>
+<p class="small" id="str" style="margin:8px 0 0"></p></div>
+<div class="panel">
+<label class="f">길이 <span class="mut"><b id="lv">16</b>자</span><input type="range" id="len" min="6" max="64" value="16"></label>
+<h3>넣을 글자</h3>
+<label class="small" style="display:block;margin-bottom:6px"><input type="checkbox" id="lo" checked> 소문자 a-z</label>
+<label class="small" style="display:block;margin-bottom:6px"><input type="checkbox" id="up" checked> 대문자 A-Z</label>
+<label class="small" style="display:block;margin-bottom:6px"><input type="checkbox" id="dg" checked> 숫자 0-9</label>
+<label class="small" style="display:block;margin-bottom:6px"><input type="checkbox" id="sy" checked> 특수문자 !@#$%^&amp;*-_=+?</label>
+<label class="small" style="display:block;margin-bottom:6px"><input type="checkbox" id="sim" checked> 헷갈리는 글자 빼기 (I l 1 O 0 o)</label>
+<div class="btns"><button type="button" class="btn wide" id="again">새로 만들기</button></div></div></div>'''
+    qs = [('만든 비밀번호가 어디 저장되나요?', '아무 데도 저장되지 않아요. 브라우저의 암호용 난수(crypto.getRandomValues)로 이 기기 안에서 만들고, 페이지를 닫으면 사라져요.'),
+          ('몇 자가 안전해요?', '중요한 계정은 16자 이상을 권해요. 길이가 늘어날수록 경우의 수가 크게 늘어 추측하기 어려워져요.'),
+          ('사이트에서 특수문자를 못 쓰게 해요.', '"특수문자"를 끄고 길이를 조금 늘리면 비슷한 강도를 얻을 수 있어요.')]
+    tool_page('pw.html', '비밀번호 생성기 · 안전한 랜덤 비밀번호 만들기 — Ready2Send', '비밀번호 만들기', '추측하기 어려운 랜덤 비밀번호를 길이·글자 종류를 골라 바로 만들어요.', work, qs, 'pw.js',
+              '안전한 랜덤 비밀번호 생성기. 길이와 대소문자·숫자·특수문자를 고르고, 헷갈리는 글자를 뺄 수 있어요. 기기 안에서만 만들어 어디에도 저장되지 않아요.', promise=False)
+
+
+def build_pct():
+    card = 'class="panel" style="display:grid;gap:4px;align-content:start"'
+    def box(i, h, la, lb, va, vb):
+        return f'<div {card}><h3>{h}</h3><div class="row"><label class="f">{la}<input type="number" inputmode="decimal" id="a{i}" value="{va}"></label><label class="f">{lb}<input type="number" inputmode="decimal" id="b{i}" value="{vb}"></label></div><p id="o{i}" aria-live="polite" style="margin:0"></p></div>'
+    work = f'''<div class="tools" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+{box(1, '🔹 A의 B%는?', '전체 값 A', '퍼센트 B (%)', 50000, 15)}
+{box(2, '🔹 A는 B의 몇 %?', '부분 값 A', '전체 값 B', 36, 120)}
+{box(3, '📈 몇 % 올랐나·내렸나', '처음 값', '나중 값', 12000, 15000)}
+{box(4, '↕ A에서 B% 올리면·내리면', '값', '퍼센트 (%)', 2500000, 5)}
+{box(5, '🏷 할인가 계산', '정가 (원)', '할인율 (%)', 39000, 30)}
+{box(6, '🏷 할인율 거꾸로 계산', '정가 (원)', '판매가 (원)', 59000, 41300)}
+<div {card}><h3>🧾 부가세 (10%)</h3><div class="row"><label class="f">금액 (원)<input type="number" inputmode="numeric" id="va" value="110000"></label><label class="f">이 금액은<select id="vm"><option value="in">부가세 포함</option><option value="ex">부가세 별도</option></select></label></div><p id="vo" aria-live="polite" style="margin:0"></p></div>
+</div>'''
+    qs = [('퍼센트와 퍼센트포인트는 어떻게 달라요?', '금리가 3%에서 5%로 오르면 "2%포인트 올랐다"고 하고, 비율로는 (5−3)÷3 = 약 66.7% 오른 거예요. 비율끼리의 차이는 %p로 말해요.'),
+          ('30% 할인 뒤 다시 20% 할인이면 50% 할인인가요?', '아니요. 0.7 × 0.8 = 0.56이라 정가의 56%를 내는 셈이고, 실제 할인율은 44%예요.'),
+          ('부가세 포함 금액에서 공급가액은?', '포함 금액을 1.1로 나누면 공급가액이에요. 원 단위는 반올림했고, 세금계산서 발행 프로그램과 1원 차이가 날 수 있어요.')]
+    tool_page('pct.html', '퍼센트 계산기 · 할인율 · 증감률 · 부가세 계산 — Ready2Send', '퍼센트·할인·부가세 계산기', '몇 %인지, 몇 % 올랐는지, 할인가와 부가세를 한 화면에서 계산해요.', work, qs, 'pct.js',
+              '퍼센트 계산기: A의 B%, 비율, 증감률, 할인가와 할인율, 부가세 포함·별도 계산을 한곳에서. 무료, 바로 계산.', promise=False)
+
+
+def build_area():
+    card = 'class="panel" style="display:grid;gap:4px;align-content:start"'
+    work = f'''<div class="tools" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div {card}><h3>🏠 ㎡ ↔ 평 바꾸기</h3><div class="row"><label class="f">제곱미터 (㎡)<input type="number" inputmode="decimal" id="m2" min="0" step="any"></label><label class="f">평<input type="number" inputmode="decimal" id="py" min="0" step="any"></label></div><div id="o1" aria-live="polite"></div></div>
+<div {card}><h3>📐 방 크기로 계산</h3><div class="row"><label class="f">가로 (m)<input type="number" inputmode="decimal" id="rw" value="3.6" step="any"></label><label class="f">세로 (m)<input type="number" inputmode="decimal" id="rh" value="3" step="any"></label></div><p id="o2" aria-live="polite" style="margin:0"></p></div>
+</div>
+<div class="prose" style="margin-top:20px"><h2>아파트 전용면적별 평수</h2><div class="tbl" id="tbl"></div>
+<p class="small mut">공급면적(평형)은 전용면적에 계단·복도 같은 주거 공용면적을 더한 값이라 단지마다 달라요. 표의 평형은 흔히 부르는 대략값이에요.</p></div>'''
+    qs = [('1평은 몇 ㎡예요?', '1평은 400/121㎡, 약 3.3058㎡예요. ㎡를 평으로 바꿀 때는 3.3058로 나누고(또는 0.3025를 곱하고), 평을 ㎡로 바꿀 때는 3.3058을 곱해요.'),
+          ('84㎡는 몇 평이에요?', '전용면적 84㎡는 약 25.4평이에요. 흔히 "34평형"이라고 부르는 건 공용면적까지 더한 공급면적 기준이에요.'),
+          ('계약서에는 평을 써도 되나요?', '법정 계량 단위는 ㎡라서 공식 문서와 광고에는 ㎡를 써야 해요. 평은 이해를 돕는 참고용으로 쓰세요.')]
+    tool_page('area.html', '평수 계산기 · 제곱미터 평 변환 · 아파트 평형 — Ready2Send', '평수 계산기', '㎡와 평을 서로 바꾸고, 방 가로·세로로 넓이를 계산해요.', work, qs, 'area.js',
+              '평수 계산기: 제곱미터(㎡)를 평으로, 평을 ㎡로 바로 변환. 방 크기 계산과 아파트 전용면적 59·84㎡ 평수 표까지.', promise=False)
+
+
+def build_diff():
+    work = '''<div class="row" style="margin-top:18px;align-items:stretch">
+<label class="f" style="min-width:min(100%,300px)">원래 글<textarea id="ta" class="tarea" rows="9" placeholder="고치기 전 글"></textarea></label>
+<label class="f" style="min-width:min(100%,300px)">고친 글<textarea id="tb" class="tarea" rows="9" placeholder="고친 뒤 글"></textarea></label></div>
+<div class="row" style="margin-top:4px"><label class="f" style="flex:0 1 220px;margin:0">비교 단위<select id="mode"><option value="char">글자 단위</option><option value="word">낱말 단위</option><option value="line">줄 단위</option></select></label>
+<button type="button" class="btn ghost" id="swap" style="flex:0 0 auto">⇄ 서로 바꾸기</button><button type="button" class="btn ghost" id="ex" style="flex:0 0 auto">예시 넣기</button></div>
+<div class="panel" style="margin-top:14px"><p class="small" id="sum" style="margin:0 0 10px" aria-live="polite"></p><div class="diff" id="out"></div></div>'''
+    qs = [('어디에 쓰면 좋아요?', '자기소개서를 첨삭받은 뒤 무엇이 바뀌었는지, 계약서 수정본에서 어떤 문장이 달라졌는지, 과제 두 버전을 비교할 때 써요.'),
+          ('글이 저장되거나 전송되나요?', '아니요. 비교는 이 브라우저 안에서만 하고, 페이지를 닫으면 사라져요.'),
+          ('긴 글은 느려요.', '글이 길고 많이 다르면 "줄 단위"로 먼저 보고, 바뀐 문단만 글자 단위로 비교하면 빨라요.')]
+    tool_page('diff.html', '글 비교하기 · 두 문서 차이 찾기 · 텍스트 비교 — Ready2Send', '글 비교하기', '두 글을 넣으면 더한 곳은 초록, 지운 곳은 빨강으로 바로 보여 줘요.', work, qs, 'diff.js',
+              '두 글의 다른 곳을 글자·낱말·줄 단위로 찾아 색으로 보여 주는 무료 텍스트 비교 도구. 자기소개서 첨삭, 계약서 수정본 비교에. 서버 전송 없음.', promise=False)
+
+
 def build_og():
     out = os.path.join(ROOT, 'og.png')
     try:
@@ -795,5 +947,5 @@ def build_og():
 
 build_og(); build_index(); build_photo(); build_shrink(); build_hide(); build_pdf()
 build_resize(); build_merge(); build_scan(); build_sign(); build_stamp(); build_count()
-build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_guides(); build_info(); build_meta()
+build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_adjust(); build_pw(); build_pct(); build_area(); build_diff(); build_guides(); build_info(); build_meta()
 print(f'{len(PAGES)} pages built')

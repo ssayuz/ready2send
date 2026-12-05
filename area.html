@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평수 계산기 · 제곱미터 평 변환 · 아파트 평형 — Ready2Send</title>
+<meta name="description" content="평수 계산기: 제곱미터(㎡)를 평으로, 평을 ㎡로 바로 변환. 방 크기 계산과 아파트 전용면적 59·84㎡ 평수 표까지.">
+<link rel="canonical" href="https://ssayuz.github.io/ready2send/area.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="평수 계산기 · 제곱미터 평 변환 · 아파트 평형 — Ready2Send"><meta property="og:description" content="평수 계산기: 제곱미터(㎡)를 평으로, 평을 ㎡로 바로 변환. 방 크기 계산과 아파트 전용면적 59·84㎡ 평수 표까지.">
+<meta property="og:url" content="https://ssayuz.github.io/ready2send/area.html"><meta property="og:image" content="https://ssayuz.github.io/ready2send/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "평수 계산기", "description": "평수 계산기: 제곱미터(㎡)를 평으로, 평을 ㎡로 바로 변환. 방 크기 계산과 아파트 전용면적 59·84㎡ 평수 표까지.", "url": "https://ssayuz.github.io/ready2send/area.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1평은 몇 ㎡예요?", "acceptedAnswer": {"@type": "Answer", "text": "1평은 400/121㎡, 약 3.3058㎡예요. ㎡를 평으로 바꿀 때는 3.3058로 나누고(또는 0.3025를 곱하고), 평을 ㎡로 바꿀 때는 3.3058을 곱해요."}}, {"@type": "Question", "name": "84㎡는 몇 평이에요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 84㎡는 약 25.4평이에요. 흔히 \"34평형\"이라고 부르는 건 공용면적까지 더한 공급면적 기준이에요."}}, {"@type": "Question", "name": "계약서에는 평을 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "법정 계량 단위는 ㎡라서 공식 문서와 광고에는 ㎡를 써야 해요. 평은 이해를 돕는 참고용으로 쓰세요."}}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>평수 계산기</h1>
+<p class="mut" style="margin-top:8px">㎡와 평을 서로 바꾸고, 방 가로·세로로 넓이를 계산해요. </p>
+<div class="tools" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div class="panel" style="display:grid;gap:4px;align-content:start"><h3>🏠 ㎡ ↔ 평 바꾸기</h3><div class="row"><label class="f">제곱미터 (㎡)<input type="number" inputmode="decimal" id="m2" min="0" step="any"></label><label class="f">평<input type="number" inputmode="decimal" id="py" min="0" step="any"></label></div><div id="o1" aria-live="polite"></div></div>
+<div class="panel" style="display:grid;gap:4px;align-content:start"><h3>📐 방 크기로 계산</h3><div class="row"><label class="f">가로 (m)<input type="number" inputmode="decimal" id="rw" value="3.6" step="any"></label><label class="f">세로 (m)<input type="number" inputmode="decimal" id="rh" value="3" step="any"></label></div><p id="o2" aria-live="polite" style="margin:0"></p></div>
+</div>
+<div class="prose" style="margin-top:20px"><h2>아파트 전용면적별 평수</h2><div class="tbl" id="tbl"></div>
+<p class="small mut">공급면적(평형)은 전용면적에 계단·복도 같은 주거 공용면적을 더한 값이라 단지마다 달라요. 표의 평형은 흔히 부르는 대략값이에요.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>1평은 몇 ㎡예요?</summary><p>1평은 400/121㎡, 약 3.3058㎡예요. ㎡를 평으로 바꿀 때는 3.3058로 나누고(또는 0.3025를 곱하고), 평을 ㎡로 바꿀 때는 3.3058을 곱해요.</p></details><details><summary>84㎡는 몇 평이에요?</summary><p>전용면적 84㎡는 약 25.4평이에요. 흔히 "34평형"이라고 부르는 건 공용면적까지 더한 공급면적 기준이에요.</p></details><details><summary>계약서에는 평을 써도 되나요?</summary><p>법정 계량 단위는 ㎡라서 공식 문서와 광고에는 ㎡를 써야 해요. 평은 이해를 돕는 참고용으로 쓰세요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>㎡나 평 중 아는 쪽에 숫자를 넣으면 다른 쪽이 바로 바뀌어요.</li><li>방 크기를 알면 가로·세로를 미터로 넣어요.</li><li>아파트는 아래 표에서 전용면적별 평수를 확인해요.</li></ol><h2>알아 두면 좋은 것</h2><p>1평은 사방 6자(약 1.818m) 정사각형 넓이로, 400/121㎡예요. 집 광고와 계약서에는 ㎡가 법정 단위라 함께 쓰이고, 아파트의 "34평형" 같은 말은 공용면적까지 더한 공급면적 기준이에요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="count.html"><div class="ic">🔢</div><h3>글자 수 세기</h3><p>자기소개서·원서 글자 수를 공백 포함/제외·바이트로. 제한까지 남은 글자도.</p></a><a class="tool" href="mask.html"><div class="ic">🔏</div><h3>글 속 개인정보 가리기</h3><p>붙여 넣은 글에서 주민번호·전화번호·계좌·이메일을 찾아 자동으로 *** 처리해요.</p></a><a class="tool" href="date.html"><div class="ic">📅</div><h3>만 나이·D-day 계산기</h3><p>만 나이, D-day, 두 날짜 사이 기간, 며칠 뒤 날짜를 한곳에서.</p></a><a class="tool" href="photo.html"><div class="ic">🪪</div><h3>증명사진 규격 맞추기</h3><p>여권·주민증·이력서·자격시험 규격으로 자르고, 용량 제한까지 맞춰요. 편의점 인화용 4×6 한 장도.</p></a><a class="tool" href="shrink.html"><div class="ic">🗜️</div><h3>사진 용량 줄이기</h3><p>"200KB 이하" 같은 제한에 맞춰 여러 장을 한 번에 줄여요. 위치 정보도 같이 지워요.</p></a><a class="tool" href="resize.html"><div class="ic">📐</div><h3>사진 크기·형식 바꾸기</h3><p>정확한 픽셀로 맞추거나 %로 줄이고, JPG·PNG·WEBP로 바꿔요. 여러 장 한 번에.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/area.js"></script>
+</body></html>
