@@ -1,1 +1,1 @@
-# 애드센스 승인 후 site.json에 adsenseClient를 넣고 build하면 채워집니다
+google.com, pub-6997696727555975, DIRECT, f08c47fec0942fa0

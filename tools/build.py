@@ -42,7 +42,7 @@ def layout(path, title, desc, body, scripts=(), ld=None, fonts=''):
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}css/app.css">{lds}
+<link rel="stylesheet" href="{up}css/app.css">{lds}{f'<meta name="google-adsense-account" content="{S["adsenseClient"]}">' if S.get('adsenseClient') else ''}
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{up}index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구">{nav}</nav></div></header>
 <main>{body}</main>
@@ -393,6 +393,16 @@ GUIDES += [
 ]
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content.py'), encoding='utf-8').read())
+def _more(f, body):
+    x = GUIDE_MORE.get(f)
+    if not x:
+        return body
+    i = body.rfind('<p><a class="btn')
+    return body[:i] + x + body[i:] if i >= 0 else body + x
+GUIDES = [(f, t, d, _more(f, b)) for f, t, d, b in GUIDES] + NEW_GUIDES
+
+
 def build_guides():
     cards = ''.join(f'<a class="tool" href="{f}"><h3>{t}</h3><p>{d}</p></a>' for f, t, d, _ in GUIDES)
     layout('guide/index.html', '안내 — Ready2Send', '증명사진 규격, 신분증 사본 안전하게 보내는 법, 증명사진 인화하는 법 안내.',
@@ -414,7 +424,7 @@ def build_info():
 <h2>운영자</h2>
 <div class="tbl"><table><tr><th style="width:8em">운영자</th><td>{html.escape(owner)} (ssayuz)</td></tr><tr><th>이메일</th><td>{m}</td></tr>
 <tr><th>소스 코드</th><td><a href="https://github.com/ssayuz/ready2send" rel="noopener">github.com/ssayuz/ready2send</a></td></tr></table></div>
-<p>소스 코드가 공개되어 있어, 파일을 어디로도 보내지 않는다는 점을 누구나 확인할 수 있어요. 운영비(도메인·호스팅)는 광고와 이용자 후원으로 충당합니다. 필요한 도구나 고칠 점이 있으면 <a href="contact.html">문의</a>로 알려 주세요.</p>'''),
+<p>소스 코드가 공개되어 있어, 파일을 어디로도 보내지 않는다는 점을 누구나 확인할 수 있어요. 운영비(도메인·호스팅)는 광고와 이용자 후원으로 충당합니다. 필요한 도구나 고칠 점이 있으면 <a href="contact.html">문의</a>로 알려 주세요.</p>'''+ABOUT_MORE),
 
         'privacy.html': ('개인정보처리방침', f'''<p>{name}(이하 "사이트")를 운영하는 {html.escape(owner)}(이하 "운영자")는 「개인정보 보호법」 등 관련 법령을 지키며, 이용자의 개인정보를 보호하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
 <p class="mut small">시행일: 2026-12-05</p>
@@ -476,7 +486,7 @@ def build_info():
 <h2>이렇게 보내 주시면 빨리 해결돼요</h2>
 <ul><li>어떤 도구에서, 무엇을 하다가, 어떤 문제가 생겼는지</li><li>쓰는 기기와 브라우저 (예: 아이폰 사파리, 갤럭시 크롬, 윈도 엣지)</li><li>새 규격 요청이라면 제출처와 안내 문구 (예: "○○시험 원서 사진, 200KB 이하 413×531")</li></ul>
 <p class="note"><b>사진·신분증·서류 파일은 보내지 마세요.</b> 문제를 확인하는 데 실제 개인 파일은 필요하지 않아요.</p>
-<p>보통 일주일 안에 답장하거나 고쳐 둡니다.</p>'''),
+<p>보통 일주일 안에 답장하거나 고쳐 둡니다.</p>'''+CONTACT_MORE),
     }
     for f, (t, b) in pages.items():
         layout(f, f'{t} — Ready2Send', f"{S['name']} {t}", f'<section class="band"><div class="wrap prose"><h1>{t}</h1><div style="margin-top:16px">{b}</div></div></section>')
@@ -568,7 +578,7 @@ def howto(path):
         return ''
     steps, tips = h
     return ('<section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol>' + ''.join(f'<li>{s}</li>' for s in steps) + '</ol>'
-            '<h2>알아 두면 좋은 것</h2>' + ''.join(f'<p>{t}</p>' for t in tips) + '</div></section>')
+            '<h2>알아 두면 좋은 것</h2>' + ''.join(f'<p>{t}</p>' for t in tips) + DEEP.get(path, '') + '</div></section>')
 
 
 def tool_page(path, title, h1, lead, work, qs, script, desc, fonts='', promise=True, note=''):

@@ -70,7 +70,7 @@
   $('#range').onclick = () => busy($('#range'), async () => {
     const txt = $('#rng').value.replace(/\s/g, ''), sel = [];
     if (!/^(\d+(-\d+)?)(,\d+(-\d+)?)*$/.test(txt)) { toast('예: 1-3,5,8 처럼 넣어 주세요.'); return; }
-    for (const part of txt.split(',')) { const [a, b] = part.split('-').map(Number), e = b || a; for (let k = Math.min(a, e); k <= Math.max(a, e); k++) if (pages[k - 1]) sel.push(pages[k - 1]); }
+    for (const part of txt.split(',')) { const [a, b] = part.split('-').map(Number), e = part.endsWith('-') ? pages.length : b || a; for (let k = Math.min(a, e); k <= Math.max(a, e); k++) if (pages[k - 1]) sel.push(pages[k - 1]); }
     if (!sel.length) { toast('그 범위에 쪽이 없어요.'); return; }
     const b = await build(sel); TT.download(b, `${base()}_${txt}.pdf`);
     $('#out').hidden = false; $('#out').innerHTML = `<b>${sel.length}쪽만 뽑았어요.</b> ${kb(b.size)}`;
