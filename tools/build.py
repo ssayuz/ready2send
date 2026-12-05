@@ -959,14 +959,16 @@ def build_og():
 
 _here = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(_here, 'more.py'), encoding='utf-8').read())
+exec(open(os.path.join(_here, 'more3.py'), encoding='utf-8').read())
 exec(open(os.path.join(_here, 'guides2.py'), encoding='utf-8').read())
+exec(open(os.path.join(_here, 'guides3.py'), encoding='utf-8').read())
 _regroup = {'date.html': 'calc', 'area.html': 'calc', 'pct.html': 'money'}
 TOOLS[:] = [(f, i, n, d, _regroup.get(f, g)) for f, i, n, d, g in TOOLS] + [(m['f'], m['ic'], m['name'], m['card'], m['group']) for m in MORE]
 GROUPS[:] = [('photo', '사진·이미지'), ('doc', '서류·PDF'), ('text', '글'), ('money', '돈 계산'), ('calc', '생활 계산')]
 for m in MORE:
     HOWTO[m['f']] = (m['steps'], m['tips'])
     DEEP[m['f']] = m['deep']
-GUIDES += NEW_GUIDES2
+GUIDES += NEW_GUIDES2 + NEW_GUIDES3
 
 
 def build_me():

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 · 평균임금 · 퇴직금 계산 방법 — Ready2Send</title>
+<meta name="description" content="퇴직금 계산기: 1일 평균임금 × 30일 × 재직일수/365. 최근 3개월 임금, 상여금, 연차수당 반영. 1년 이상 근무·주 15시간 이상이면 받을 수 있어요.">
+<link rel="canonical" href="https://ready2send.pe.kr/severance.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="퇴직금 계산기 · 평균임금 · 퇴직금 계산 방법 — Ready2Send"><meta property="og:description" content="퇴직금 계산기: 1일 평균임금 × 30일 × 재직일수/365. 최근 3개월 임금, 상여금, 연차수당 반영. 1년 이상 근무·주 15시간 이상이면 받을 수 있어요.">
+<meta property="og:url" content="https://ready2send.pe.kr/severance.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "퇴직금 계산기", "description": "퇴직금 계산기: 1일 평균임금 × 30일 × 재직일수/365. 최근 3개월 임금, 상여금, 연차수당 반영. 1년 이상 근무·주 15시간 이상이면 받을 수 있어요.", "url": "https://ready2send.pe.kr/severance.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "알바도 퇴직금을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 한 사업장에서 1년 이상 일했고, 4주 평균으로 주 15시간 이상 일했다면 아르바이트·계약직도 퇴직금을 받아요."}}, {"@type": "Question", "name": "언제까지 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 늦출 수 있지만, 늦어진 만큼 연 20% 지연 이자가 붙을 수 있어요. 받지 못하면 고용노동부에 진정할 수 있어요."}}, {"@type": "Question", "name": "퇴직연금(DC형)이면 이 계산이 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "확정급여형(DB)은 이 계산과 거의 같아요. 확정기여형(DC)은 회사가 매년 연봉의 1/12 이상을 계좌에 넣고 그 운용 결과를 받기 때문에 금액이 달라요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>퇴직금 계산기</h1>
+<p class="mut" style="margin-top:8px">입사일과 마지막 근무일, 최근 3개월 월급을 넣으면 법정 퇴직금(세전)을 계산해요. </p>
+<div class="work" style="margin-top:18px"><div class="panel">
+<div class="row"><label class="f">입사일<input type="date" id="s" value="2023-03-02"></label><label class="f">마지막 근무일<input type="date" id="e" value="2026-11-30"></label></div>
+<div class="row"><label class="f">임금 입력 방법<select id="mode"><option value="m">월급 (세전, 한 달)</option><option value="t">최근 3개월 합계</option></select></label><label class="f">금액 (원)<input type="text" id="pay" value="3000000" inputmode="numeric"></label></div>
+<div class="row"><label class="f">연간 상여금 (원)<input type="text" id="bonus" value="0" inputmode="numeric"></label><label class="f">연차수당 (원)<input type="text" id="leave" value="0" inputmode="numeric"></label></div>
+<p class="small mut" style="margin:0">월급은 세금 떼기 전 금액이고, 식대·수당 등 매달 받는 돈을 모두 더해요.</p></div>
+<div class="panel"><div id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>알바도 퇴직금을 받나요?</summary><p>네. 한 사업장에서 1년 이상 일했고, 4주 평균으로 주 15시간 이상 일했다면 아르바이트·계약직도 퇴직금을 받아요.</p></details><details><summary>언제까지 받아야 하나요?</summary><p>퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 늦출 수 있지만, 늦어진 만큼 연 20% 지연 이자가 붙을 수 있어요. 받지 못하면 고용노동부에 진정할 수 있어요.</p></details><details><summary>퇴직연금(DC형)이면 이 계산이 맞나요?</summary><p>확정급여형(DB)은 이 계산과 거의 같아요. 확정기여형(DC)은 회사가 매년 연봉의 1/12 이상을 계좌에 넣고 그 운용 결과를 받기 때문에 금액이 달라요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>입사일과 마지막으로 일한 날을 넣어요.</li><li>최근 월급(세전)을 넣어요. 3개월 동안 월급이 달랐다면 "최근 3개월 합계"를 골라요.</li><li>1년 동안 받은 상여금과 연차수당이 있으면 넣어요.</li><li>예상 퇴직금과 1일 평균임금을 확인해요.</li></ol><h2>알아 두면 좋은 것</h2><p>퇴직 직전 3개월에 휴직·병가로 월급이 적었다면, 그 기간은 빼고 계산하도록 정해져 있어요. 정확한 금액은 회사 인사팀이나 고용노동부 퇴직금 계산기로 한 번 더 확인하세요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>퇴사를 앞두고 받을 퇴직금을 미리 알고 싶을 때</li><li>회사가 준 퇴직금이 맞게 계산됐는지 확인할 때</li><li>이직 시기를 정할 때 1년을 채우면 얼마가 달라지는지 볼 때</li></ul>
+<h2>퇴직금 계산 공식</h2>
+<p><b>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</b></p>
+<p>1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액을 그 3개월의 날짜 수(89~92일)로 나눈 값이에요. 1년에 받은 상여금과 연차수당은 3개월치(3/12)만 더해요. 쉽게 말해 "1년 일할 때마다 한 달 치 월급"이 쌓인다고 보면 돼요.</p>
+<p>퇴직금에서는 퇴직소득세가 빠지는데, 근속 연수가 길수록 공제가 커서 세금은 생각보다 적어요. 자세한 내용은 <a href="guide/severance-pay.html">퇴직금 받는 조건과 계산법</a>에 있어요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="leave.html"><div class="ic">🏖️</div><h3>연차 계산기</h3><p>입사일로 지금까지 생긴 연차와 앞으로 생길 연차 날짜를 표로. 1년 미만 월차 포함.</p></a><a class="tool" href="jeonse.html"><div class="ic">🔑</div><h3>전월세 전환 계산기</h3><p>전세를 월세로, 월세를 전세로. 법정 전환율 상한(기준금리+2%p)도 확인.</p></a><a class="tool" href="margin.html"><div class="ic">📈</div><h3>원가·마진 계산기</h3><p>판매가·원가·수수료로 한 개 팔 때 남는 돈과 마진율. 원하는 마진율로 판매가 거꾸로 계산.</p></a><a class="tool" href="pw.html"><div class="ic">🔑</div><h3>비밀번호 만들기</h3><p>추측하기 어려운 랜덤 비밀번호를 기기 안에서 바로. 길이·글자 종류 선택.</p></a><a class="tool" href="bmi.html"><div class="ic">⚖️</div><h3>BMI 계산기</h3><p>키와 몸무게로 체질량지수(BMI)와 비만 단계. 대한비만학회 기준, 정상 체중 범위.</p></a><a class="tool" href="barcode.html"><div class="ic">▮</div><h3>바코드 만들기</h3><p>Code 128(영문·숫자), EAN-13(상품 번호, 검증 숫자 자동). PNG·SVG 저장.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/severance.js"></script>
+</body></html>

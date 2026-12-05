@@ -133,3 +133,26 @@ th{background:var(--card);font-weight:700}
 .diff ins{background:rgba(64,192,87,.25);text-decoration:none;border-radius:3px}
 .diff del{background:rgba(250,82,82,.22);color:inherit;text-decoration:line-through;border-radius:3px}
 .tarea{width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
+/* 견적서·영수증 */
+.bizdoc{background:#fff;color:#111;font:13px/1.45 'Noto Sans KR','Malgun Gothic',sans-serif;padding:28px 26px;border:1px solid #ddd;border-radius:6px}
+.bizdoc .tt{text-align:center;font-size:26px;letter-spacing:.3em;margin:0 0 4px;font-weight:700}
+.bizdoc .c{text-align:center}.bizdoc .r{text-align:right}.bizdoc .small{font-size:11px;color:#555}
+.bizdoc .bhd{display:grid;grid-template-columns:.8fr 1.6fr;gap:14px;margin:14px 0 10px;align-items:start}
+.bizdoc .to p{margin:0 0 6px}.bizdoc .to .nm{font-size:17px;border-bottom:1px solid #111;padding-bottom:4px}
+.bizdoc table{width:100%;border-collapse:collapse}.bizdoc th,.bizdoc td{border:1px solid #444;padding:4px 6px;word-break:keep-all;overflow-wrap:anywhere}
+.bizdoc th{background:#f3f3f3;font-weight:500;white-space:nowrap}.bizdoc .sup th.v{width:1.6em;text-align:center;line-height:1.3}
+.bizdoc .sup td.st{position:relative}.bizdoc .sup td.st img{position:absolute;right:2px;top:50%;transform:translateY(-50%);height:46px;opacity:.9}
+.bizdoc .total{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:2px solid #111;padding:8px 12px;margin:8px 0 10px}.bizdoc .total b{font-size:17px}
+.bizdoc .it th{text-align:center}.bizdoc .sum th{text-align:center;background:#fafafa}
+.bizdoc .memo{margin-top:12px}.bizdoc .memo p{margin:0 0 4px}
+.bizdoc .mk{margin:18px 0 0;text-align:right;font-size:9px;color:#aaa}
+.bizdoc.receipt{max-width:460px;margin:0 auto}.bizdoc.receipt .bhd{grid-template-columns:1fr}
+@media (max-width:560px){.bizdoc{padding:16px 10px;font-size:11px}.bizdoc .bhd{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%;border:0;padding:0}.bizdoc.receipt{max-width:100mm}.bizdoc th{background:#f3f3f3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 특수문자 */
+.scw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.sc{min-width:44px;height:44px;padding:0 8px;font-size:20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}.sc:hover{border-color:var(--accent,#d63d1a)}
+/* 타이머 */
+.bigt{font:700 clamp(44px,12vw,84px)/1.1 ui-monospace,Consolas,monospace;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums}.bigt small{font-size:.45em;opacity:.6}
+.chk{background:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0) 0 0/16px 16px}
+@media (min-width:861px){.work.wbiz{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.bizdoc table,.bizdoc td,.bizdoc p,.bizdoc div,.bizdoc span,.bizdoc b{color:#111}.bizdoc table,.bizdoc td{background:#fff}.bizdoc th{color:#111}
