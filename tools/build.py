@@ -448,7 +448,7 @@ def build_info():
 <p>사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google을 비롯한 제3자 공급업체는 쿠키를 사용하여 이용자가 이 사이트나 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용하여 이용자의 방문 기록에 근거한 광고를 게재할 수 있습니다.</p>
 <p>이용자는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있고, <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>에서 제3자 공급업체의 맞춤 광고 쿠키를 끌 수 있습니다. 브라우저 설정에서 쿠키 저장을 거부할 수도 있으며, 이 경우에도 사이트의 도구는 모두 정상적으로 쓸 수 있습니다.</p>
 <h2>제6조 (이용자 기기에 저장되는 정보)</h2>
-<p>글자 수 세기 도구에 쓴 글은 다음에 이어 쓸 수 있도록 이용자 브라우저의 저장소(localStorage)에만 저장되며 운영자에게 전송되지 않습니다. "모두 지우기"를 누르거나 브라우저의 사이트 데이터를 지우면 삭제됩니다. 또한 홈 화면 추가·오프라인 사용을 위해 사이트 파일(HTML·CSS·스크립트)을 브라우저에 저장(서비스 워커 캐시)할 수 있습니다.</p>
+<p>글자 수 세기 도구에 쓴 글과 링크 페이지 만들기의 초안은 다음에 이어 쓸 수 있도록 이용자 브라우저의 저장소(localStorage)에만 저장되며 운영자에게 전송되지 않습니다. "모두 지우기"를 누르거나 브라우저의 사이트 데이터를 지우면 삭제됩니다. 또한 홈 화면 추가·오프라인 사용을 위해 사이트 파일(HTML·CSS·스크립트)을 브라우저에 저장(서비스 워커 캐시)할 수 있습니다.</p>
 <h2>제7조 (개인정보의 파기)</h2>
 <p>보유 기간이 지나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
 <h2>제8조 (정보주체의 권리)</h2>
@@ -476,6 +476,7 @@ def build_info():
 <p>운영자는 무료로 제공하는 서비스와 관련하여 고의 또는 중대한 과실이 없는 한, 결과물의 반려·오류·데이터 손실 등으로 생긴 손해에 대해 책임을 지지 않습니다. 이용자는 원본 파일을 따로 보관해야 합니다.</p>
 <h2>제6조 (서비스의 변경·중단)</h2><p>운영자는 사이트의 도구와 내용을 바꾸거나, 운영상·기술상 필요에 따라 서비스를 중단할 수 있습니다.</p>
 <h2>제7조 (광고)</h2><p>사이트에는 운영비 마련을 위해 광고가 게재될 수 있습니다. 광고를 통해 이루어지는 거래는 이용자와 광고주 사이의 일이며, 운영자는 이에 관여하지 않습니다.</p>
+<h2>제7조의2 (이용자가 만든 링크 페이지)</h2><p>"내 링크 페이지 만들기"로 만든 페이지의 내용은 운영자 서버에 저장되지 않고 링크 주소 안에 담기며, 그 내용에 대한 책임은 페이지를 만든 이용자에게 있습니다. 이용자는 다른 사람·기관을 사칭하거나, 개인정보·금융정보를 속여 얻으려 하거나, 불법 정보·음란물·저작권 침해물로 연결하는 페이지를 만들어서는 안 됩니다. 운영자는 신고를 받거나 이런 페이지를 알게 되면 미리 알리지 않고 해당 페이지가 사이트 주소로 열리지 않도록 차단할 수 있습니다. 링크 페이지 아래의 "Ready2Send로 만들기" 안내 문구는 무료 제공 조건이므로 사이트 주소로 여는 페이지에서는 뺄 수 없습니다.</p>
 <h2>제8조 (저작권)</h2><p>사이트의 글·디자인·코드에 대한 권리는 운영자에게 있습니다. 소스 코드는 GitHub에 공개되어 있으며, 사이트에 포함된 외부 라이브러리(pdf-lib 등)는 각 라이선스를 따릅니다.</p>
 <h2>제9조 (분쟁 해결)</h2><p>이 약관과 관련한 분쟁은 대한민국 법을 따르며, 분쟁이 생기면 운영자와 이용자가 성실히 협의하여 해결합니다.</p>
 <h2>문의</h2><p>약관에 대한 문의: {m}</p>'''),
@@ -512,7 +513,7 @@ def build_meta():
     man = {"name": S['name'], "short_name": S['name'], "description": S['tagline'], "start_url": "./", "display": "standalone",
            "background_color": "#ffffff", "theme_color": "#d63d1a", "lang": "ko", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
     open(os.path.join(ROOT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1))
-    files = ['./'] + PAGES + ['css/app.css', 'js/config.js', 'js/common.js', 'icon.svg'] + [f'js/{t[0].replace(".html", ".js")}' for t in TOOLS] + ['js/qrgen.js', 'js/vendor/pdf-lib.min.js']
+    files = ['./'] + PAGES + ['css/app.css', 'js/config.js', 'js/common.js', 'icon.svg'] + [f'js/{t[0].replace(".html", ".js")}' for t in TOOLS] + ['js/qrgen.js', 'js/vendor/pdf-lib.min.js', 'js/linkpage.js', 'js/me.js', 'me.html']
     sw = f'''const V='r2s-{TODAY}';const F={json.dumps(files)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
@@ -968,6 +969,23 @@ for m in MORE:
 GUIDES += NEW_GUIDES2
 
 
+def build_me():
+    # 이용자 링크 페이지 보기 화면: 검색 제외, 광고 없음, 내용은 # 뒤에서만 읽음
+    mail = html.escape(S.get('email', ''))
+    open(os.path.join(ROOT, 'me.html'), 'w', encoding='utf-8', newline='\n').write(f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>링크 페이지 — {S['name']}</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="링크 페이지"><meta property="og:description" content="Ready2Send로 만든 링크 모음 페이지"><meta property="og:image" content="{URL}/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>html,body{{margin:0;height:100%}}#lp{{min-height:100%}}.lp-err{{display:grid;place-items:center;min-height:100%;padding:24px;text-align:center;font-family:system-ui,'Malgun Gothic',sans-serif;color:#333;line-height:1.6}}.lp-err h1{{font-size:20px}}.lp-err a{{color:#d63d1a;font-weight:700}}</style>
+</head><body data-mail="{mail}"><div id="lp"></div><noscript>이 페이지를 보려면 자바스크립트를 켜 주세요.</noscript>
+<script src="js/linkpage.js"></script><script src="js/me.js"></script></body></html>
+''')
+    bl = os.path.join(ROOT, 'blocked.txt')
+    if not os.path.exists(bl):
+        open(bl, 'w', encoding='utf-8', newline='\n').write('# 신고로 차단한 링크 페이지 번호 (한 줄에 하나)\n')
+
+
 def build_more():
     for m in MORE:
         sc = m['scripts']
@@ -976,5 +994,5 @@ def build_more():
 
 build_og(); build_index(); build_photo(); build_shrink(); build_hide(); build_pdf()
 build_resize(); build_merge(); build_scan(); build_sign(); build_stamp(); build_count()
-build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_more(); build_adjust(); build_pw(); build_pct(); build_area(); build_diff(); build_guides(); build_info(); build_meta()
+build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_more(); build_me(); build_adjust(); build_pw(); build_pct(); build_area(); build_diff(); build_guides(); build_info(); build_meta()
 print(f'{len(PAGES)} pages built')

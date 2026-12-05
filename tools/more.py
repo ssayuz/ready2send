@@ -430,3 +430,54 @@ T(f='color.html', ic='🎨', name='색상 코드 변환·추출', group='photo',
 <ul><li>블로그·쇼핑몰·PPT의 색을 브랜드 색과 맞출 때</li><li>디자이너가 준 HEX 코드를 다른 프로그램의 RGB 칸에 넣을 때</li><li>배너 글자색이 잘 읽히는지 확인할 때</li><li>마음에 드는 사진의 색을 뽑아 색 조합을 만들 때</li></ul>
 <h2>색 코드 읽는 법</h2>
 <p>RGB는 빛의 삼원색인 빨강·초록·파랑을 0~255로 섞어요. HSL은 색상(0~360도 색상환), 채도(%), 밝기(%)로 나타내서, 같은 색의 밝은 버전·어두운 버전을 만들 때 편해요. 자세한 내용은 <a href="guide/color-codes.html">색상 코드 HEX·RGB·HSL 이해하기</a>에 있어요.</p>''')
+
+# ───────────── 내 링크 페이지 (3차)
+T(f='mylink.html', ic='🔗', name='내 링크 페이지 만들기', group='text',
+  card='인스타 프로필·명함에 넣을 링크 모음 페이지. 가입·서버 저장 없이 주소 하나로.',
+  title='내 링크 페이지 만들기 · 인스타 프로필 링크 모음 · 무료 링크트리 — Ready2Send', h1='내 링크 페이지 만들기',
+  lead='이름, 소개, 인스타·가게·포트폴리오 링크를 넣으면 공유할 수 있는 링크 페이지 주소가 바로 생겨요.',
+  meta='무료 링크 모음 페이지 만들기. 인스타그램 프로필 링크, 명함 QR, 가게 안내에 쓰는 한 장짜리 페이지를 회원가입 없이 만들고 QR 코드와 HTML 파일로 저장. 내용은 서버에 저장하지 않아요.',
+  work='''<div class="work" style="margin-top:18px"><div class="panel">
+<h3>1. 나를 소개해요</h3>
+<label class="f">이름·가게 이름<input type="text" id="n" maxlength="40" autocomplete="off"></label>
+<label class="f">한 줄 소개 (줄바꿈 가능, 300자까지)<textarea id="b" rows="3" maxlength="300" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea></label>
+<div class="row"><label class="f">프로필 이모지<input type="text" id="emo" maxlength="8" placeholder="🙂" autocomplete="off"></label><label class="f">색 테마<select id="t"></select></label></div>
+<div class="btns" style="margin-top:0"><button type="button" class="btn ghost" id="ph">🖼 프로필 사진 넣기</button><button type="button" class="btn ghost" id="phx" hidden>사진 빼기</button></div>
+<input type="file" id="phf" accept="image/*" hidden><p class="small mut" id="phinfo" style="margin:6px 0 0"></p>
+<h3 style="margin-top:20px">2. 링크를 넣어요 <span class="small mut">(12개까지)</span></h3>
+<div id="links"></div>
+<div class="btns" style="margin-top:4px"><button type="button" class="btn ghost" id="add">+ 링크 추가</button><button type="button" class="btn ghost" id="reset">모두 지우기</button></div>
+<p class="small mut" style="margin:8px 0 0">주소 칸에는 웹 주소(instagram.com/아이디), 이메일, 전화번호를 넣을 수 있어요. 빨간 테두리는 쓸 수 없는 주소예요.</p>
+<h3 style="margin-top:20px">3. 공유해요</h3>
+<label class="f">내 링크 페이지 주소<input type="text" id="url" readonly onclick="this.select()" style="font-size:13px"></label>
+<p class="small" id="len" aria-live="polite" style="margin:0"></p>
+<div class="btns"><button type="button" class="btn wide" id="copy">링크 복사</button><a class="btn ghost" id="open" target="_blank" rel="noopener">새 창에서 보기</a><button type="button" class="btn ghost" id="share" hidden>공유하기</button></div>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px"><canvas id="qr" style="width:132px;height:132px;image-rendering:pixelated;border:1px solid var(--line);border-radius:10px" aria-label="링크 QR 코드"></canvas>
+<div style="flex:1;min-width:180px"><p class="small mut" id="qri" style="margin:0 0 8px"></p><div class="btns" style="margin:0"><button type="button" class="btn ghost" id="qrs">QR 저장</button><button type="button" class="btn ghost" id="html">HTML 파일 저장</button></div></div></div>
+<details style="margin-top:16px"><summary class="small"><b>예전에 만든 링크 고치기</b></summary>
+<div class="row" style="margin-top:8px"><label class="f">만들었던 링크 붙여 넣기<input type="text" id="load" placeholder="https://ready2send.pe.kr/me.html#1…" autocomplete="off"></label><button type="button" class="btn ghost" id="loadbtn" style="align-self:end">불러오기</button></div></details>
+</div>
+<div><p class="small mut" style="margin:0 0 6px">미리 보기 · 휴대폰에서는 이렇게 보여요</p><div style="border:1px solid var(--line);border-radius:22px;overflow:hidden;max-height:720px;overflow-y:auto"><div id="pv"></div></div></div></div>''',
+  scripts=['qrgen.js', 'linkpage.js', 'mylink.js'],
+  qs=[('내 정보가 서버에 저장되나요?', '아니요. 입력한 내용은 링크 주소의 # 뒤에 압축해서 담겨요. # 뒤 부분은 브라우저가 서버로 보내지 않기 때문에, 링크를 연 사람의 브라우저가 직접 풀어서 화면을 그려요. 운영자도 어떤 페이지가 만들어졌는지 알 수 없어요.'),
+      ('고치면 예전 링크도 바뀌나요?', '아니요. 내용이 주소 안에 들어 있어서, 고치면 새 주소가 생겨요. 인스타 프로필처럼 링크를 걸어 둔 곳에 새 주소로 바꿔 넣어 주세요. 예전 링크는 "예전에 만든 링크 고치기"에 붙여 넣으면 다시 불러올 수 있어요.'),
+      ('주소가 왜 이렇게 길어요?', '내용이 주소 안에 들어 있기 때문이에요. 사진을 넣으면 특히 길어져요. 이모지 프로필을 쓰면 보통 300~600자로 짧아지고, 그래도 길면 단축 URL 서비스로 줄이거나 QR 코드로 나눠 주세요.'),
+      ('맨 아래 Ready2Send 문구는 뺄 수 있나요?', '이 사이트 주소(me.html)로 여는 페이지에는 항상 들어가요. 대신 무료이고 가입이 필요 없어요. "HTML 파일 저장"으로 받은 파일을 내 호스팅에 올릴 때도 작은 안내 문구가 함께 들어가요.'),
+      ('어떤 링크는 넣을 수 없나요?', 'http·https 웹 주소, 이메일, 전화번호만 넣을 수 있어요. 스크립트(javascript:)나 파일 주소(data:)처럼 위험할 수 있는 주소는 자동으로 빠져요. 다른 사람을 속이는 페이지, 불법 정보를 담은 페이지는 신고를 받아 차단해요.')],
+  steps=['이름과 한 줄 소개를 쓰고, 프로필 이모지나 사진, 색 테마를 골라요.', '버튼 이름과 주소를 넣어요. 인스타·블로그·스마트스토어·네이버 지도·카카오톡 채널·이메일·전화번호 모두 돼요.', '↑↓로 순서를 바꾸고, 오른쪽 미리 보기에서 모양을 확인해요.', '"링크 복사"로 주소를 복사해 인스타 프로필·카톡 프로필·블로그에 붙여요.', '"QR 저장"으로 명함·전단·가게 계산대에 붙일 QR 코드를 받아요.'],
+  tips=['많이 누를 링크를 맨 위에 두세요. 사람들은 보통 위에서 두세 번째 버튼까지만 눌러요.',
+        '버튼 이름은 "인스타그램"보다 "신메뉴 사진 보기", "예약하기"처럼 누르면 무엇을 하는지 쓰면 더 많이 눌러요.',
+        '프로필 사진은 112×112픽셀로 작게 줄여 주소에 넣어요. 주소를 짧게 하려면 이모지가 가장 좋아요.'],
+  deep='''<h2>이럴 때 쓰세요</h2>
+<ul><li>인스타그램 프로필에 링크를 하나만 걸 수 있어서, 여러 곳을 한 번에 안내하고 싶을 때</li><li>가게 계산대·전단·명함에 QR 하나로 메뉴·지도·예약·전화번호를 모아 보여 주고 싶을 때</li><li>프리랜서·작가가 포트폴리오, 블로그, 연락처를 한 장에 모을 때</li><li>동아리·모임 안내(신청서, 단톡방, 공지)를 한 주소로 나눌 때</li></ul>
+<h2>서버 없이 어떻게 페이지가 열려요?</h2>
+<p>보통 링크 페이지 서비스는 내 정보를 그 회사 서버에 저장하고, 주소를 열면 서버가 그 정보를 꺼내 보여 줘요. 이 도구는 반대로 <b>내용 자체를 주소 안에 담아요</b>. 입력한 글과 링크를 압축(deflate)한 뒤 주소에 쓸 수 있는 글자(base64url)로 바꿔 <code>me.html#</code> 뒤에 붙여요.</p>
+<p>주소의 # 뒤 부분(프래그먼트)은 브라우저가 서버에 요청할 때 보내지 않는 부분이에요. 그래서 링크를 여는 사람의 브라우저가 # 뒤를 직접 풀어 화면을 그리고, 서버에는 "me.html을 주세요"라는 요청만 가요. 회원가입이 필요 없고, 운영자가 내 페이지 내용을 모으거나 볼 수 없는 이유예요.</p>
+<h2>장점과 한계</h2>
+<div class="tbl"><table><tr><th>좋은 점</th><th>한계</th></tr>
+<tr><td>가입·로그인 없이 바로 만들어요</td><td>고치면 주소가 바뀌어요</td></tr>
+<tr><td>서버에 내 정보가 남지 않아요</td><td>주소가 길어요 (사진을 넣으면 더 길어요)</td></tr>
+<tr><td>사이트가 사라져도 HTML 파일로 받아 둘 수 있어요</td><td>방문자 수 통계는 볼 수 없어요</td></tr></table></div>
+<h2>안전하게 쓰는 법</h2>
+<p>링크 페이지의 버튼 아래에는 실제로 이동할 주소가 작게 표시돼요. 누가 보낸 링크 페이지든 버튼 이름만 믿지 말고 이 작은 주소를 확인하는 습관을 들이세요. 은행·택배·공공기관을 사칭해 로그인을 요구하는 페이지는 피싱일 가능성이 높아요. 이런 페이지를 보면 아래의 "신고하기"를 눌러 알려 주세요. 신고 번호를 확인해 차단하면, 그 주소로는 더 이상 페이지가 열리지 않아요.</p>
+<p>자세한 사용법과 예시는 <a href="guide/link-page.html">링크 하나로 나를 소개하는 법</a>에 있어요.</p>''')
