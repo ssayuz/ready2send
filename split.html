@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>더치페이 계산기 · N빵 · 모임 회비 정산 (누가 누구에게) — Ready2Send</title>
+<meta name="description" content="더치페이 계산기와 모임 정산 도구. 총액 N빵, 반올림 단위, 여러 사람이 나눠 결제한 금액을 누가 누구에게 얼마 보낼지 최소 송금으로 자동 계산.">
+<link rel="canonical" href="https://ready2send.pe.kr/split.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="더치페이 계산기 · N빵 · 모임 회비 정산 (누가 누구에게) — Ready2Send"><meta property="og:description" content="더치페이 계산기와 모임 정산 도구. 총액 N빵, 반올림 단위, 여러 사람이 나눠 결제한 금액을 누가 누구에게 얼마 보낼지 최소 송금으로 자동 계산.">
+<meta property="og:url" content="https://ready2send.pe.kr/split.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "더치페이·모임 정산", "description": "더치페이 계산기와 모임 정산 도구. 총액 N빵, 반올림 단위, 여러 사람이 나눠 결제한 금액을 누가 누구에게 얼마 보낼지 최소 송금으로 자동 계산.", "url": "https://ready2send.pe.kr/split.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정산은 어떤 방법으로 짝지어요?", "acceptedAnswer": {"@type": "Answer", "text": "모두가 낸 돈을 더해 사람 수로 나눈 \"한 사람 몫\"을 구하고, 덜 낸 사람이 더 낸 사람에게 보내도록 큰 금액부터 짝지어요. 대부분 송금 횟수가 가장 적게 나와요."}}, {"@type": "Question", "name": "1원 단위까지 딱 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "보내기 편하게 10원 단위로 반올림해서, 정산 뒤에 몇 원 차이가 날 수 있어요."}}, {"@type": "Question", "name": "술 안 마신 사람은 덜 내게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 모두 같은 몫으로 나눠요. 따로 계산할 항목은 먼저 빼고 남은 금액을 나누세요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>더치페이·모임 정산</h1>
+<p class="mut" style="margin-top:8px">총액을 나누거나, 여럿이 나눠 낸 돈을 "누가 누구에게 얼마" 보낼지 정리해요. </p>
+<div class="tools" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><div class="panel" style="display:grid;gap:4px;align-content:start"><h3>➗ 총액 나누기 (N빵)</h3><div class="row"><label class="f">총액 (원)<input type="number" id="tot" value="87000" ></label><label class="f">사람 수<input type="number" id="ppl" value="4" min="1"></label><label class="f">올림 단위<select id="round"><option value="10">10원</option><option value="100" selected>100원</option><option value="1000">1,000원</option></select></label></div><div id="o1" aria-live="polite"></div></div>
+<div class="panel" style="display:grid;gap:4px;align-content:start"><h3>🔁 나눠 낸 돈 정산</h3><label class="f">"이름 낸 돈"을 한 줄씩 (안 낸 사람은 0)<textarea id="paid" rows="6" style="width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical">민수 120000
+지영 45000
+현우 0
+수진 35000</textarea></label><div id="o2" aria-live="polite"></div><button type="button" class="btn ghost" id="copy">정산 결과 복사</button></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>정산은 어떤 방법으로 짝지어요?</summary><p>모두가 낸 돈을 더해 사람 수로 나눈 "한 사람 몫"을 구하고, 덜 낸 사람이 더 낸 사람에게 보내도록 큰 금액부터 짝지어요. 대부분 송금 횟수가 가장 적게 나와요.</p></details><details><summary>1원 단위까지 딱 맞나요?</summary><p>보내기 편하게 10원 단위로 반올림해서, 정산 뒤에 몇 원 차이가 날 수 있어요.</p></details><details><summary>술 안 마신 사람은 덜 내게 할 수 있나요?</summary><p>지금은 모두 같은 몫으로 나눠요. 따로 계산할 항목은 먼저 빼고 남은 금액을 나누세요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>한 사람이 다 냈다면 왼쪽 "총액 나누기"에 총액과 사람 수를 넣어요.</li><li>여러 사람이 나눠 냈다면 오른쪽에 "이름 금액"을 한 줄씩 적어요.</li><li>누가 누구에게 얼마를 보내면 되는지 나와요. "정산 결과 복사"로 단체방에 붙여 넣어요.</li></ol><h2>알아 두면 좋은 것</h2><p>여행처럼 결제를 여러 번 한 경우, 사람마다 낸 돈을 합쳐 한 줄로 적으면 돼요. 같은 이름을 두 줄로 적으면 다른 사람으로 보니, 한 사람은 한 줄에 합계로 적어 주세요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>회식·모임 밥값을 나눌 때</li><li>여행에서 숙소는 A가, 식사는 B가, 기름값은 C가 낸 걸 한 번에 정리할 때</li><li>동아리·반 모임 회비 정산을 공지할 때</li><li>룸메이트끼리 공과금·장보기 비용을 나눌 때</li></ul>
+<h2>정산 예시</h2>
+<p>민수 12만, 지영 4만 5천, 현우 0, 수진 3만 5천 원을 냈다면 총 20만 원, 한 사람 몫은 5만 원이에요. 현우는 5만 원, 수진은 1만 5천 원, 지영은 5천 원이 모자라고, 민수는 7만 원을 더 냈어요. 그래서 세 사람이 모두 민수에게 보내면 끝나요.</p>
+<p>깔끔한 정산 요령은 <a href="guide/group-settle.html">모임 회비 깔끔하게 정산하는 법</a>에 있어요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="fuel.html"><div class="ic">⛽</div><h3>기름값(유류비) 계산기</h3><p>거리·연비·리터당 가격으로 기름값. 왕복, 통행료, 몇 명이 나눌지까지.</p></a><a class="tool" href="pct.html"><div class="ic">➗</div><h3>퍼센트·할인·부가세 계산기</h3><p>몇 %인지, 몇 % 올랐는지, 할인가·부가세까지 한 화면에서.</p></a><a class="tool" href="loan.html"><div class="ic">🏦</div><h3>대출 이자 계산기</h3><p>원리금균등·원금균등·만기일시 상환. 매달 낼 돈, 총 이자, 회차별 상환표.</p></a><a class="tool" href="pdfedit.html"><div class="ic">📚</div><h3>PDF 합치기·나누기</h3><p>여러 PDF를 하나로, 한 PDF를 쪽마다 나누거나 원하는 쪽만 뽑아요. 쪽 돌리기·빼기도.</p></a><a class="tool" href="diff.html"><div class="ic">🔍</div><h3>글 비교하기</h3><p>두 글에서 바뀐 곳을 색으로. 자기소개서 첨삭, 계약서 수정본 비교에.</p></a><a class="tool" href="tts.html"><div class="ic">🔊</div><h3>글 읽어 주기 (TTS)</h3><p>붙여 넣은 글을 소리 내어 읽어 줘요. 빠르기·목소리 조절, 기기 음성으로 안전하게.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/split.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제비뽑기 · 랜덤 뽑기 · 조 나누기 · 순서 정하기 무료 — Ready2Send</title>
+<meta name="description" content="온라인 제비뽑기와 랜덤 조 편성 도구. 이름 명단에서 당첨자 추첨, 무작위 조 나누기, 발표 순서 정하기, 숫자 추첨을 암호용 난수로 공정하게.">
+<link rel="canonical" href="https://ready2send.pe.kr/pick.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="제비뽑기 · 랜덤 뽑기 · 조 나누기 · 순서 정하기 무료 — Ready2Send"><meta property="og:description" content="온라인 제비뽑기와 랜덤 조 편성 도구. 이름 명단에서 당첨자 추첨, 무작위 조 나누기, 발표 순서 정하기, 숫자 추첨을 암호용 난수로 공정하게.">
+<meta property="og:url" content="https://ready2send.pe.kr/pick.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "제비뽑기·조 나누기", "description": "온라인 제비뽑기와 랜덤 조 편성 도구. 이름 명단에서 당첨자 추첨, 무작위 조 나누기, 발표 순서 정하기, 숫자 추첨을 암호용 난수로 공정하게.", "url": "https://ready2send.pe.kr/pick.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정말 공정한가요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저의 암호용 난수(crypto.getRandomValues)를 쓰고, 특정 결과로 치우치지 않게 고르는 방법(거부 샘플링, 피셔-예이츠 섞기)을 써요. 운영자도 결과를 미리 알거나 조정할 수 없어요."}}, {"@type": "Question", "name": "조 인원이 딱 나누어 떨어지지 않으면요?", "acceptedAnswer": {"@type": "Answer", "text": "섞은 뒤 1조부터 차례로 한 명씩 넣어서, 조끼리 인원 차이가 최대 한 명이 되게 해요."}}, {"@type": "Question", "name": "결과를 남길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 아래에 뽑은 시각이 함께 나와요. 화면을 캡처해 두면 기록으로 쓸 수 있어요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>제비뽑기·조 나누기</h1>
+<p class="mut" style="margin-top:8px">명단을 넣고 당첨자 뽑기, 조 나누기, 순서 정하기, 숫자 추첨을 공정하게 해요. </p>
+<div class="work wl" style="margin-top:18px"><div><label class="f">명단 (한 줄에 한 명, 또는 쉼표로)<textarea id="ta" rows="10" style="width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical" placeholder="김하늘&#10;이바다&#10;박구름"></textarea></label>
+<button type="button" class="btn ghost" id="ex">예시 명단</button><div class="panel" id="out" hidden aria-live="polite" style="margin-top:14px"></div></div>
+<div class="panel"><h3>🎉 당첨자 뽑기</h3><div class="row"><label class="f">몇 명<input type="number" id="k" value="1" min="1"></label><button type="button" class="btn" id="bPick" style="flex:0 0 auto">뽑기</button></div>
+<h3>👥 조 나누기</h3><div class="row"><label class="f">몇 조<input type="number" id="g" value="2" min="2"></label><button type="button" class="btn" id="bGroup" style="flex:0 0 auto">나누기</button></div>
+<h3>🔢 순서 정하기</h3><button type="button" class="btn" id="bOrder">순서 섞기</button>
+<h3>🎱 숫자 추첨</h3><div class="row"><label class="f">부터<input type="number" id="na" value="1" ></label><label class="f">까지<input type="number" id="nb" value="45" ></label><label class="f">개<input type="number" id="nk" value="1" min="1"></label></div><label class="small"><input type="checkbox" id="nu" checked> 같은 숫자 안 나오게</label><button type="button" class="btn" id="bNum" style="margin-top:8px">숫자 뽑기</button></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>정말 공정한가요?</summary><p>브라우저의 암호용 난수(crypto.getRandomValues)를 쓰고, 특정 결과로 치우치지 않게 고르는 방법(거부 샘플링, 피셔-예이츠 섞기)을 써요. 운영자도 결과를 미리 알거나 조정할 수 없어요.</p></details><details><summary>조 인원이 딱 나누어 떨어지지 않으면요?</summary><p>섞은 뒤 1조부터 차례로 한 명씩 넣어서, 조끼리 인원 차이가 최대 한 명이 되게 해요.</p></details><details><summary>결과를 남길 수 있나요?</summary><p>결과 아래에 뽑은 시각이 함께 나와요. 화면을 캡처해 두면 기록으로 쓸 수 있어요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>명단을 한 줄에 한 명씩 넣어요. 엑셀 열을 복사해도 돼요.</li><li>당첨자 뽑기, 조 나누기, 순서 정하기 중 하나를 눌러요.</li><li>숫자만 필요하면 "숫자 추첨"에서 범위를 정해 뽑아요.</li></ol><h2>알아 두면 좋은 것</h2><p>여럿이 지켜보는 추첨이라면 화면을 함께 보면서 누르고, 결과를 바로 캡처해 공유하면 뒷말이 없어요. 같은 이름이 두 번 들어가면 당첨 확률이 두 배가 되니 먼저 <a href="lines.html">줄 정리</a>로 중복을 지우세요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>수업 시간 발표 순서·모둠을 정할 때</li><li>회사·동아리 경품 추첨, 이벤트 당첨자를 뽑을 때</li><li>당번·청소 구역을 정할 때</li><li>단체 여행 방 배정을 할 때</li></ul>
+<h2>"무작위"를 컴퓨터는 어떻게 만들까</h2>
+<p>흔히 쓰는 Math.random은 빠르지만 예측할 수 있는 방식이라 추첨에는 아쉬워요. 이 도구는 보안용으로 만든 난수(Web Crypto)를 쓰고, 0부터 n-1까지 고를 때 나머지 계산 때문에 앞 번호가 조금 더 잘 나오는 문제(치우침)를 없애는 방법으로 골라요. 섞기는 카드 섞기의 표준인 피셔-예이츠 방법이에요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="count.html"><div class="ic">🔢</div><h3>글자 수 세기</h3><p>자기소개서·원서 글자 수를 공백 포함/제외·바이트로. 제한까지 남은 글자도.</p></a><a class="tool" href="mask.html"><div class="ic">🔏</div><h3>글 속 개인정보 가리기</h3><p>붙여 넣은 글에서 주민번호·전화번호·계좌·이메일을 찾아 자동으로 *** 처리해요.</p></a><a class="tool" href="diff.html"><div class="ic">🔍</div><h3>글 비교하기</h3><p>두 글에서 바뀐 곳을 색으로. 자기소개서 첨삭, 계약서 수정본 비교에.</p></a><a class="tool" href="exif.html"><div class="ic">📍</div><h3>사진 위치 정보 확인·지우기</h3><p>사진에 숨어 있는 촬영 위치·날짜·기기 정보를 보고, 화질 손실 없이 지워요.</p></a><a class="tool" href="stamp.html"><div class="ic">🔴</div><h3>이름 도장 만들기</h3><p>이름을 넣으면 원형·사각 도장 이미지(투명 PNG)를 만들어요. 전자 문서용.</p></a><a class="tool" href="split.html"><div class="ic">🧾</div><h3>더치페이·모임 정산</h3><p>총액 N빵, 그리고 여러 명이 나눠 낸 돈을 "누가 누구에게 얼마" 보낼지 자동 정산.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/pick.js"></script>
+</body></html>

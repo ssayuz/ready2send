@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바코드 만들기 · 바코드 생성기 Code128 EAN-13 무료 — Ready2Send</title>
+<meta name="description" content="무료 바코드 생성기: Code 128(영문·숫자·기호), EAN-13(상품 바코드, 검증 숫자 자동 계산). 인쇄용 SVG와 PNG로 저장. 재고 관리·도서 정리·라벨에.">
+<link rel="canonical" href="https://ready2send.pe.kr/barcode.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="바코드 만들기 · 바코드 생성기 Code128 EAN-13 무료 — Ready2Send"><meta property="og:description" content="무료 바코드 생성기: Code 128(영문·숫자·기호), EAN-13(상품 바코드, 검증 숫자 자동 계산). 인쇄용 SVG와 PNG로 저장. 재고 관리·도서 정리·라벨에.">
+<meta property="og:url" content="https://ready2send.pe.kr/barcode.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "바코드 만들기", "description": "무료 바코드 생성기: Code 128(영문·숫자·기호), EAN-13(상품 바코드, 검증 숫자 자동 계산). 인쇄용 SVG와 PNG로 저장. 재고 관리·도서 정리·라벨에.", "url": "https://ready2send.pe.kr/barcode.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "여기서 만든 EAN-13을 상품에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "바코드 그림은 누구나 만들 수 있지만, 마트·온라인몰에서 쓰는 상품 번호(GTIN)는 GS1 Korea(대한상공회의소 유통물류진흥원)에서 회원으로 가입해 받아야 해요. 받은 번호를 넣어 그림만 만드는 데 쓰세요."}}, {"@type": "Question", "name": "바코드가 안 읽혀요.", "acceptedAnswer": {"@type": "Answer", "text": "막대 양옆의 흰 여백을 자르지 말고, 너무 작게 인쇄하지 마세요. 흰 바탕에 검정 막대가 가장 잘 읽혀요. 막대 굵기를 \"굵게\"로 하면 저가 스캐너에서도 잘 읽혀요."}}, {"@type": "Question", "name": "QR 코드와 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "바코드는 가로 한 줄에 숫자·짧은 글을 담고, QR은 가로·세로 두 방향으로 훨씬 많은 내용(링크 등)을 담아요. 링크는 <a href=\"qr.html\">QR 코드</a>가 알맞아요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>바코드 만들기</h1>
+<p class="mut" style="margin-top:8px">영문·숫자는 Code 128로, 13자리 상품 번호는 EAN-13으로 바코드를 만들어요. </p>
+<div class="work" style="margin-top:18px"><div class="panel"><label class="f">종류<select id="type"><option value="c128">Code 128 (영문·숫자·기호)</option><option value="ean">EAN-13 (상품 번호 13자리)</option></select></label>
+<label class="f">내용<input type="text" id="v" value="R2S-2026-001" autocomplete="off"></label><p class="warn small" id="err" aria-live="polite" style="margin:0"></p>
+<div class="row"><label class="f">막대 굵기<select id="mod"><option value="1">가늘게</option><option value="2" selected>보통</option><option value="3">굵게</option></select></label><label class="f">높이<input type="number" id="h" value="80" min="20" max="300"></label></div>
+<label class="small"><input type="checkbox" id="txt" checked> 아래에 글자 표시</label>
+<div class="btns"><button type="button" class="btn wide" id="png">PNG 저장</button><button type="button" class="btn ghost wide" id="svg">SVG 저장 (인쇄용)</button></div></div>
+<div class="panel"><div id="pv" style="overflow:auto;background:#fff;padding:10px;border-radius:12px"></div></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>여기서 만든 EAN-13을 상품에 써도 되나요?</summary><p>바코드 그림은 누구나 만들 수 있지만, 마트·온라인몰에서 쓰는 상품 번호(GTIN)는 GS1 Korea(대한상공회의소 유통물류진흥원)에서 회원으로 가입해 받아야 해요. 받은 번호를 넣어 그림만 만드는 데 쓰세요.</p></details><details><summary>바코드가 안 읽혀요.</summary><p>막대 양옆의 흰 여백을 자르지 말고, 너무 작게 인쇄하지 마세요. 흰 바탕에 검정 막대가 가장 잘 읽혀요. 막대 굵기를 "굵게"로 하면 저가 스캐너에서도 잘 읽혀요.</p></details><details><summary>QR 코드와 뭐가 달라요?</summary><p>바코드는 가로 한 줄에 숫자·짧은 글을 담고, QR은 가로·세로 두 방향으로 훨씬 많은 내용(링크 등)을 담아요. 링크는 <a href="qr.html">QR 코드</a>가 알맞아요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>바코드 종류를 골라요. 사내 관리용은 Code 128, 상품 번호는 EAN-13이에요.</li><li>내용을 넣어요. EAN-13은 12자리만 넣으면 마지막 검증 숫자를 자동으로 붙여요.</li><li>굵기·높이를 정하고 PNG 또는 인쇄용 SVG로 저장해요.</li></ol><h2>알아 두면 좋은 것</h2><p>Code 128은 숫자만 4자리 이상 짝수 개면 숫자 전용 방식(C 세트)으로 자동으로 바꿔 바코드가 더 짧아져요. 라벨 프린터로 인쇄할 때는 SVG를 쓰면 크기를 키워도 막대가 흐려지지 않아요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>가게·창고의 재고 관리 라벨을 만들 때</li><li>도서관·학급문고 책에 관리 번호 바코드를 붙일 때</li><li>행사 입장권·회원증에 번호 바코드를 넣을 때</li><li>받은 상품 번호(GTIN)로 포장 디자인용 바코드 그림을 만들 때</li></ul>
+<h2>EAN-13 검증 숫자</h2>
+<p>EAN-13의 마지막 숫자는 앞 12자리로 계산한 검증 숫자예요. 홀수 번째 숫자는 1배, 짝수 번째 숫자는 3배 해서 모두 더한 뒤, 10의 배수가 되려면 얼마를 더해야 하는지가 검증 숫자예요. 한 자리만 잘못 읽어도 계산이 틀어져 스캐너가 오류를 알아채요. 자세한 내용은 <a href="guide/barcode-types.html">바코드 종류와 쓰임</a>에 있어요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="scan.html"><div class="ic">🧾</div><h3>서류 스캔하기</h3><p>비스듬히 찍은 서류 사진을 네 모서리 맞춰 반듯하게 펴고, 그림자를 지워 하얗게.</p></a><a class="tool" href="hide.html"><div class="ic">🙈</div><h3>개인정보 가리기</h3><p>신분증·통장 사본의 주민번호를 가리고 "○○ 제출용" 워터마크를 넣어요.</p></a><a class="tool" href="pdf.html"><div class="ic">📄</div><h3>사진 → PDF</h3><p>서류 사진 여러 장을 PDF 하나로. 신분증 앞뒤를 한 쪽에 넣을 수도 있어요.</p></a><a class="tool" href="resize.html"><div class="ic">📐</div><h3>사진 크기·형식 바꾸기</h3><p>정확한 픽셀로 맞추거나 %로 줄이고, JPG·PNG·WEBP로 바꿔요. 여러 장 한 번에.</p></a><a class="tool" href="mask.html"><div class="ic">🔏</div><h3>글 속 개인정보 가리기</h3><p>붙여 넣은 글에서 주민번호·전화번호·계좌·이메일을 찾아 자동으로 *** 처리해요.</p></a><a class="tool" href="num2kor.html"><div class="ic">💴</div><h3>금액 한글로 쓰기</h3><p>1,234,000 → "금 일백이십삼만사천원정". 계약서·영수증용 한글·한자 금액.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/barcode.js"></script>
+</body></html>

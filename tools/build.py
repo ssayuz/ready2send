@@ -17,7 +17,8 @@ def layout(path, title, desc, body, scripts=(), ld=None, fonts=''):
     tool = next((t for t in TOOLS if t[0] == path), None)
     if tool:  # 도구 페이지 아래에 사용법 + 같은 묶음의 다른 도구
         body += howto(path)
-        rel =[t for t in TOOLS if t[0] != path and t[4] == tool[4]][:3] + [t for t in TOOLS if t[0] != path and t[4] != tool[4]][:3]
+        same = [t for t in TOOLS if t[4] == tool[4]]; k = same.index(tool); oth = [t for t in TOOLS if t[4] != tool[4]]; j = TOOLS.index(tool)
+        rel = [same[(k + q) % len(same)] for q in range(1, min(4, len(same)))] + [oth[(j * 5 + q * 7) % len(oth)] for q in range(3)]
         body += ('<section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools">'
                  + ''.join(f'<a class="tool" href="{up}{h}"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></a>' for h, i, t, d, _ in rel) + '</div></div></section>')
     canon = f"{URL}/{path.replace('index.html', '')}"
@@ -116,7 +117,7 @@ def build_index():
     cards = ''.join(f'<h2 class="grp">{gn}</h2><div class="tools">' + ''.join(f'<a class="tool" href="{h}"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></a>' for h, i, t, d, g in TOOLS if g == gk) + '</div>' for gk, gn in GROUPS)
     body = f'''<section class="hero band"><div class="wrap">
 <h1>사진·서류, 보내기 전에<br>내 폰에서 딱 맞게</h1>
-<p class="lead">원서 접수 사진 규격, "200KB 이하" 용량 제한, 신분증 사본 가리기, 서류 스캔, 전자서명·도장까지. 회원가입 없이, 사진을 어디에도 올리지 않고 끝내세요.</p>
+<p class="lead">원서 접수 사진 규격, "200KB 이하" 용량 제한, 신분증 사본 가리기, 서류 스캔, 전자서명·도장, 그리고 대출·적금·주휴수당·평수 계산기까지 {len(TOOLS)}가지. 회원가입 없이, 파일을 어디에도 올리지 않고 끝내세요.</p>
 {PROMISE}
 <div id="all">{cards}</div></div></section>
 <div class="ad" data-slot="top"></div>
@@ -955,7 +956,25 @@ def build_og():
     im.save(out, optimize=True)
 
 
+_here = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(_here, 'more.py'), encoding='utf-8').read())
+exec(open(os.path.join(_here, 'guides2.py'), encoding='utf-8').read())
+_regroup = {'date.html': 'calc', 'area.html': 'calc', 'pct.html': 'money'}
+TOOLS[:] = [(f, i, n, d, _regroup.get(f, g)) for f, i, n, d, g in TOOLS] + [(m['f'], m['ic'], m['name'], m['card'], m['group']) for m in MORE]
+GROUPS[:] = [('photo', '사진·이미지'), ('doc', '서류·PDF'), ('text', '글'), ('money', '돈 계산'), ('calc', '생활 계산')]
+for m in MORE:
+    HOWTO[m['f']] = (m['steps'], m['tips'])
+    DEEP[m['f']] = m['deep']
+GUIDES += NEW_GUIDES2
+
+
+def build_more():
+    for m in MORE:
+        sc = m['scripts']
+        tool_page(m['f'], m['title'], m['h1'], m['lead'], m['work'], m['qs'], sc if len(sc) > 1 else sc[0], m['meta'], promise=m['promise'])
+
+
 build_og(); build_index(); build_photo(); build_shrink(); build_hide(); build_pdf()
 build_resize(); build_merge(); build_scan(); build_sign(); build_stamp(); build_count()
-build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_adjust(); build_pw(); build_pct(); build_area(); build_diff(); build_guides(); build_info(); build_meta()
+build_crop(); build_mark(); build_exif(); build_qr(); build_mask(); build_date(); build_pdfedit(); build_more(); build_adjust(); build_pw(); build_pct(); build_area(); build_diff(); build_guides(); build_info(); build_meta()
 print(f'{len(PAGES)} pages built')
