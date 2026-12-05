@@ -42,7 +42,7 @@ def layout(path, title, desc, body, scripts=(), ld=None, fonts=''):
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml"><link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}css/app.css">{lds}{f'<meta name="google-adsense-account" content="{S["adsenseClient"]}">' if S.get('adsenseClient') else ''}
+<link rel="stylesheet" href="{up}css/app.css">{lds}{f'<meta name="google-adsense-account" content="{S["adsenseClient"]}">' if S.get('adsenseClient') else ''}{f'<meta name="naver-site-verification" content="{S["naverVerify"]}">' if S.get('naverVerify') else ''}
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{up}index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구">{nav}</nav></div></header>
 <main>{body}</main>

@@ -5,6 +5,14 @@
   "email": "lyj150625@gmail.com",
   "owner": "이윤재",
   "adsenseClient": "ca-pub-6997696727555975",
-  "adsenseSlots": { "top": "", "bottom": "" },
-  "donate": { "toss": "", "kakaopay": "", "bmc": "" }
+  "adsenseSlots": {
+    "top": "",
+    "bottom": ""
+  },
+  "donate": {
+    "toss": "",
+    "kakaopay": "",
+    "bmc": ""
+  },
+  "naverVerify": "47ec67969bbb30f41867e85c061a2ce7066a6cb1"
 }
