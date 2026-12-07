@@ -583,11 +583,20 @@ def howto(path):
             '<h2>알아 두면 좋은 것</h2>' + ''.join(f'<p>{t}</p>' for t in tips) + DEEP.get(path, '') + '</div></section>')
 
 
+def partner_box(path):
+    """애드픽 등 제휴 링크: site.json "partners" = [{"tools": ["idphoto.html", ...] 또는 ["*"], "name", "desc", "url", "cta"}]
+    링크가 있는 도구 페이지에만 추천 상자를 넣고, 수수료 안내(공정위 추천·보증 심사지침)를 꼭 붙여요."""
+    items = [p for p in S.get('partners', []) if p.get('url') and (path in p.get('tools', []) or '*' in p.get('tools', []))][:3]
+    if not items: return ''
+    cards = ''.join(f'<a class="pcard" href="{html.escape(p["url"])}" target="_blank" rel="sponsored nofollow noopener"><b>{html.escape(p["name"])}</b><span>{html.escape(p.get("desc", ""))}</span><em>{html.escape(p.get("cta", "자세히 보기"))} →</em></a>' for p in items)
+    return f'<aside class="partner" aria-label="추천 제휴 링크"><p class="small mut">추천 · 광고</p><div class="pcards">{cards}</div><p class="small mut">이 링크로 가입하거나 구매하면 Ready2Send가 일정 수수료를 받을 수 있어요. 가격은 그대로예요.</p></aside>'
+
+
 def tool_page(path, title, h1, lead, work, qs, script, desc, fonts='', promise=True, note=''):
     body = f'''<section class="band"><div class="wrap">
 <h1>{h1}</h1>
 <p class="mut" style="margin-top:8px">{lead} {PROMISE if promise else ''}</p>
-{work}</div></section>
+{work}{partner_box(path)}</div></section>
 <section class="band" style="padding-top:0"><div class="wrap prose">{note}<h2>자주 묻는 질문</h2>{faq_html(qs)}</div></section>'''
     layout(path, title, desc, body, script if isinstance(script, list) else [script], [app_ld(h1, desc, path), faq_ld(qs)], fonts)
 
@@ -839,13 +848,14 @@ def build_pdfedit():
 <p class="small mut" id="sum" style="margin:10px 0 0"></p><div class="list" id="list"></div></div>
 <div class="panel">
 <label class="f">파일 이름<input type="text" id="pname" placeholder="합친문서" maxlength="60"></label>
-<div class="btns"><button type="button" class="btn wide" id="merge">PDF 하나로 합치기</button><button type="button" class="btn ghost wide" id="split">쪽마다 나누기 (zip)</button></div>
+<div class="btns"><button type="button" class="btn wide" id="merge">PDF 하나로 합치기</button><button type="button" class="btn ghost wide" id="split">쪽마다 나누기 (zip)</button><button type="button" class="btn ghost wide" id="rotall">모든 쪽 오른쪽으로 돌리기 ↻</button></div>
+<p class="small mut" style="margin:8px 0 0">쪽마다 ↻ 돌리기 · ✕ 지우기 · ↑↓ 순서 바꾸기를 하고 합치면 그대로 저장돼요.</p>
 <h3>원하는 쪽만 뽑기</h3><div class="row"><input type="text" id="rng" placeholder="예: 1-3,5,8" aria-label="뽑을 쪽 번호"><button type="button" class="btn ghost" id="range" style="flex:0 0 auto">뽑기</button></div>
 <div class="out" id="out" hidden aria-live="polite"></div></div></div>'''
     qs = [('PDF가 서버로 올라가나요?', '아니요. PDF를 읽고 합치는 일을 모두 브라우저 안에서 해요. 회사 서류나 계약서도 밖으로 나가지 않아요.'),
           ('글자나 서명이 깨지지 않나요?', '쪽을 통째로 옮겨서 글꼴·서명·이미지는 그대로예요. 다만 입력 칸(서식)이 있는 PDF는 칸 기능이 사라질 수 있어요.'),
           ('비밀번호 걸린 PDF는요?', '열 수 없어요. 비밀번호를 푼 PDF로 다시 저장한 뒤 넣어 주세요.')]
-    tool_page('pdfedit.html', 'PDF 합치기 · PDF 나누기 · 쪽 추출 무료 (업로드 없음) — Ready2Send', 'PDF 합치기·나누기', '여러 PDF를 하나로 합치고, 쪽마다 나누거나 원하는 쪽만 뽑아요.', work, qs, ['vendor/pdf-lib.min.js', 'pdfedit.js'],
+    tool_page('pdfedit.html', 'PDF 합치기 · 나누기 · 쪽 지우기 · 돌리기 무료 (업로드 없음) — Ready2Send', 'PDF 합치기·나누기·쪽 편집', '여러 PDF를 하나로 합치고, 쪽을 미리 보며 나누고·지우고·돌리고·순서를 바꿔요.', work, qs, ['vendor/pdf-lib.min.js', 'vendor/pdfjs/pdf.min.js', 'pdfedit.js'],
               'PDF 여러 개를 하나로 합치고, 쪽마다 나누고, 원하는 쪽만 뽑고, 쪽을 돌리거나 빼는 무료 PDF 편집 도구. 파일을 서버에 올리지 않아요.')
 
 
@@ -960,6 +970,7 @@ def build_og():
 _here = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(_here, 'more.py'), encoding='utf-8').read())
 exec(open(os.path.join(_here, 'more3.py'), encoding='utf-8').read())
+exec(open(os.path.join(_here, 'more4.py'), encoding='utf-8').read())
 exec(open(os.path.join(_here, 'guides2.py'), encoding='utf-8').read())
 exec(open(os.path.join(_here, 'guides3.py'), encoding='utf-8').read())
 _regroup = {'date.html': 'calc', 'area.html': 'calc', 'pct.html': 'money'}

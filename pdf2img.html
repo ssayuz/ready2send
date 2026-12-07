@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF JPG 변환 · PDF를 사진으로 · PDF PNG 변환 무료 (업로드 없음) — Ready2Send</title>
+<meta name="description" content="무료 PDF JPG 변환기: PDF를 쪽마다 고화질 JPG·PNG 이미지로. 해상도(DPI)와 화질 선택, 원하는 쪽만, 여러 쪽은 zip으로 한 번에. 파일을 서버에 올리지 않아 계약서·서류도 안전.">
+<link rel="canonical" href="https://ready2send.pe.kr/pdf2img.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="PDF JPG 변환 · PDF를 사진으로 · PDF PNG 변환 무료 (업로드 없음) — Ready2Send"><meta property="og:description" content="무료 PDF JPG 변환기: PDF를 쪽마다 고화질 JPG·PNG 이미지로. 해상도(DPI)와 화질 선택, 원하는 쪽만, 여러 쪽은 zip으로 한 번에. 파일을 서버에 올리지 않아 계약서·서류도 안전.">
+<meta property="og:url" content="https://ready2send.pe.kr/pdf2img.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF → 사진 (JPG·PNG) 변환", "description": "무료 PDF JPG 변환기: PDF를 쪽마다 고화질 JPG·PNG 이미지로. 해상도(DPI)와 화질 선택, 원하는 쪽만, 여러 쪽은 zip으로 한 번에. 파일을 서버에 올리지 않아 계약서·서류도 안전.", "url": "https://ready2send.pe.kr/pdf2img.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PDF가 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PDF를 읽고 그림으로 그리는 일을 모두 이 브라우저 안에서 해요. 계약서·성적표·신분증 사본도 밖으로 나가지 않아요."}}, {"@type": "Question", "name": "JPG와 PNG 중 뭘 고르나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진이 많은 PDF는 JPG가 용량이 훨씬 작아요. 글자·표·도면처럼 선이 많은 문서는 PNG가 더 선명하지만 용량이 커요. 메신저로 보낼 거면 JPG 150 DPI면 충분해요."}}, {"@type": "Question", "name": "쪽이 많으면 오래 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰에서는 300 DPI로 수십 쪽을 바꾸면 메모리가 모자랄 수 있어요. 필요한 쪽만 적거나 해상도를 낮춰 주세요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>PDF → 사진 (JPG·PNG) 변환</h1>
+<p class="mut" style="margin-top:8px">PDF의 쪽마다 JPG나 PNG 사진으로 바꿔요. 메신저로 보내거나 블로그·과제에 붙일 때 편해요. <span class="promise">🔒 <b>서버로 안 보내요</b> 파일은 이 기기 안에서만 처리돼요</span></p>
+<div class="work" style="margin-top:18px"><div><div class="drop" id="drop" role="button" tabindex="0" aria-label="PDF 고르기"><div><div class="ic">🖼️</div><b>PDF를 끌어다 놓거나 눌러서 고르기</b><p class="mut small" style="margin:4px 0 0">한 번에 하나 · 비밀번호 없는 PDF</p></div></div>
+<input type="file" id="file" accept="application/pdf,.pdf"  hidden>
+<p class="small mut" id="sum" style="margin:10px 0 0"></p><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px"></div></div>
+<div class="panel"><div class="row"><label class="f">형식<select id="fmt"><option value="jpg">JPG (용량 작게)</option><option value="png">PNG (글자 선명)</option></select></label>
+<label class="f">해상도<select id="dpi"><option value="96">보통 (96 DPI · 화면용)</option><option value="150" selected>좋게 (150 DPI)</option><option value="200">선명 (200 DPI)</option><option value="300">인쇄용 (300 DPI)</option></select></label></div>
+<label class="f">바꿀 쪽 (비우면 모두)<input type="text" id="rng" placeholder="예: 1-3,5" autocomplete="off"></label>
+<div class="btns"><button type="button" class="btn wide" id="go" disabled>사진으로 바꾸기</button><button type="button" class="btn ghost wide" id="zip" disabled>모두 저장 (zip)</button></div>
+<p class="small mut" id="msg" aria-live="polite" style="margin:8px 0 0">사진을 누르면 그 쪽만 저장돼요.</p></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>PDF가 서버로 올라가나요?</summary><p>아니요. PDF를 읽고 그림으로 그리는 일을 모두 이 브라우저 안에서 해요. 계약서·성적표·신분증 사본도 밖으로 나가지 않아요.</p></details><details><summary>JPG와 PNG 중 뭘 고르나요?</summary><p>사진이 많은 PDF는 JPG가 용량이 훨씬 작아요. 글자·표·도면처럼 선이 많은 문서는 PNG가 더 선명하지만 용량이 커요. 메신저로 보낼 거면 JPG 150 DPI면 충분해요.</p></details><details><summary>쪽이 많으면 오래 걸리나요?</summary><p>휴대폰에서는 300 DPI로 수십 쪽을 바꾸면 메모리가 모자랄 수 있어요. 필요한 쪽만 적거나 해상도를 낮춰 주세요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>PDF를 끌어다 놓거나 눌러서 골라요. 쪽 미리보기가 나와요.</li><li>형식(JPG·PNG)과 해상도를 골라요.</li><li>필요하면 바꿀 쪽 번호를 적어요. (예: 1-3,5)</li><li>「사진으로 바꾸기」 뒤 사진을 하나씩 누르거나 zip으로 한 번에 저장해요.</li></ol><h2>알아 두면 좋은 것</h2><p>카카오톡으로 보낼 문서는 JPG 150 DPI가 알맞아요. 너무 크면 카톡이 다시 줄여서 오히려 흐려져요.</p><p>도면·악보처럼 가는 선이 많으면 PNG 200 DPI 이상을 고르세요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>PDF로 받은 안내문·청첩장을 카톡·문자에 사진으로 보낼 때</li><li>PDF 한 쪽을 블로그·SNS·발표 자료에 붙일 때</li><li>사진만 올릴 수 있는 접수 사이트에 서류 PDF를 내야 할 때</li></ul>
+<h2>DPI는 무엇인가요?</h2>
+<p>DPI는 1인치(2.54cm)에 점을 몇 개 찍는지예요. A4 한 쪽을 96 DPI로 바꾸면 약 794×1123 픽셀, 150 DPI는 1240×1754, 300 DPI는 2480×3508 픽셀이 돼요. 화면으로 볼 사진은 96~150, 인쇄할 사진은 300이 알맞아요.</p>
+<p>반대로 사진 여러 장을 PDF 하나로 만들려면 <a href="pdf.html">사진 → PDF</a>, PDF를 합치거나 쪽을 지우려면 <a href="pdfedit.html">PDF 합치기·나누기</a>를 쓰세요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="scan.html"><div class="ic">🧾</div><h3>서류 스캔하기</h3><p>비스듬히 찍은 서류 사진을 네 모서리 맞춰 반듯하게 펴고, 그림자를 지워 하얗게.</p></a><a class="tool" href="hide.html"><div class="ic">🙈</div><h3>개인정보 가리기</h3><p>신분증·통장 사본의 주민번호를 가리고 "○○ 제출용" 워터마크를 넣어요.</p></a><a class="tool" href="pdf.html"><div class="ic">📄</div><h3>사진 → PDF</h3><p>서류 사진 여러 장을 PDF 하나로. 신분증 앞뒤를 한 쪽에 넣을 수도 있어요.</p></a><a class="tool" href="caption.html"><div class="ic">💬</div><h3>사진에 글자·말풍선 넣기</h3><p>사진에 글자, 말풍선, 화살표, 네모 표시를 넣어요. 끌어서 옮기고 바로 저장.</p></a><a class="tool" href="adjust.html"><div class="ic">🌤️</div><h3>사진 밝기·색 보정</h3><p>어둡거나 누렇게 나온 사진을 밝기·대비·채도·색온도로 바로잡아요. 자동 보정도.</p></a><a class="tool" href="area.html"><div class="ic">🏠</div><h3>평수 계산기</h3><p>㎡ ↔ 평 바꾸기, 방 크기 계산, 아파트 전용면적별 평수 표.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/vendor/pdfjs/pdf.min.js"></script><script src="js/pdf2img.js"></script>
+</body></html>

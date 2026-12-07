@@ -2,21 +2,40 @@
 (function () {
   const { $, toast, kb, esc } = TT;
   const docs = [], pages = []; // pages: {d: docIndex, i: pageIndex, rot}
+  const thumbs = {}; // 'd:i' → 쪽 미리보기 (pdf.js로 그려요)
+  const PJ = window.pdfjsLib;
+  if (PJ) PJ.GlobalWorkerOptions.workerSrc = 'js/vendor/pdfjs/pdf.worker.min.js';
+  let redraw = 0;
+  const later = () => { clearTimeout(redraw); redraw = setTimeout(show, 120); };
+  async function drawThumbs(d) {
+    const pj = docs[d].pj; if (!pj) return;
+    for (let i = 0; i < pj.numPages; i++) {
+      try {
+        const pg = await pj.getPage(i + 1), v1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 120 / v1.width });
+        const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+        await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        thumbs[`${d}:${i}`] = c.toDataURL('image/jpeg', .7); later();
+      } catch (e) { }
+    }
+  }
   const list = $('#list');
 
   function show() {
     list.innerHTML = pages.map((p, k) => `<div class="item" style="grid-template-columns:48px minmax(0,1fr) auto">
-      <div style="width:48px;height:60px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--card);transform:rotate(${p.rot}deg)">${p.i + 1}쪽</div>
+      <div style="width:48px;height:60px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--card);overflow:hidden;transform:rotate(${p.rot}deg)">${thumbs[`${p.d}:${p.i}`] ? `<img src="${thumbs[`${p.d}:${p.i}`]}" alt="${p.i + 1}쪽" style="width:100%;height:100%;object-fit:contain;background:#fff">` : `${p.i + 1}쪽`}</div>
       <div><div class="nm">${k + 1}. ${esc(docs[p.d].name)}</div><div class="sz">원래 ${p.i + 1}쪽${p.rot ? ` · ${p.rot}° 돌림` : ''}</div></div>
       <div class="act"><button type="button" class="ib" data-a="up" data-k="${k}" aria-label="위로" title="앞으로"${k ? '' : ' disabled'}>↑</button>
+      <button type="button" class="ib" data-a="down" data-k="${k}" aria-label="아래로" title="뒤로"${k < pages.length - 1 ? '' : ' disabled'}>↓</button>
       <button type="button" class="ib" data-a="rot" data-k="${k}" aria-label="돌리기" title="오른쪽으로 돌리기">↻</button>
       <button type="button" class="ib" data-a="del" data-k="${k}" aria-label="빼기" title="이 쪽 빼기">✕</button></div></div>`).join('');
     $('#sum').textContent = docs.length ? `PDF ${docs.length}개 · 모두 ${pages.length}쪽` : '';
     ['#merge', '#split', '#range'].forEach(s => $(s).disabled = !pages.length);
+    if ($('#rotall')) $('#rotall').disabled = !pages.length;
   }
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (!b) return; const k = +b.dataset.k;
     if (b.dataset.a === 'up' && k) [pages[k - 1], pages[k]] = [pages[k], pages[k - 1]];
+    if (b.dataset.a === 'down' && k < pages.length - 1) [pages[k + 1], pages[k]] = [pages[k], pages[k + 1]];
     if (b.dataset.a === 'rot') pages[k].rot = (pages[k].rot + 90) % 360;
     if (b.dataset.a === 'del') pages.splice(k, 1);
     show();
@@ -30,6 +49,7 @@
         const bytes = new Uint8Array(await f.arrayBuffer()), doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false });
         const d = docs.push({ name: f.name, doc, size: f.size }) - 1;
         doc.getPages().forEach((_, i) => pages.push({ d, i, rot: 0 }));
+        if (PJ) PJ.getDocument({ data: bytes.slice() }).promise.then(pj => { docs[d].pj = pj; drawThumbs(d); }).catch(() => { }); // 미리보기는 기다리지 않아요
       } catch (e) { toast(/encrypt/i.test(e.message) ? `${f.name}: 비밀번호가 걸린 PDF는 열 수 없어요.` : `${f.name}: 이 PDF를 읽지 못했어요.`); }
     }
     show();
@@ -75,5 +95,6 @@
     const b = await build(sel); TT.download(b, `${base()}_${txt}.pdf`);
     $('#out').hidden = false; $('#out').innerHTML = `<b>${sel.length}쪽만 뽑았어요.</b> ${kb(b.size)}`;
   });
+  if ($('#rotall')) $('#rotall').onclick = () => { pages.forEach(p => p.rot = (p.rot + 90) % 360); show(); };
   show();
 })();

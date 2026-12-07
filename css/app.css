@@ -156,3 +156,15 @@ th{background:var(--card);font-weight:700}
 .chk{background:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0) 0 0/16px 16px}
 @media (min-width:861px){.work.wbiz{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 .bizdoc table,.bizdoc td,.bizdoc p,.bizdoc div,.bizdoc span,.bizdoc b{color:#111}.bizdoc table,.bizdoc td{background:#fff}.bizdoc th{color:#111}
+/* 제휴 추천 (애드픽) */
+.partner{margin-top:22px;padding:14px 16px;border:1px dashed var(--line,#d0d7de);border-radius:14px}
+.partner p{margin:0}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.pcard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--soft,#f6f8fa);text-decoration:none;color:inherit}
+.pcard span{font-size:14px;opacity:.8}.pcard em{font-style:normal;font-weight:700;font-size:14px}
+.btn.sm{padding:8px 10px;font-size:14px}
+#kinds{grid-template-columns:repeat(4,1fr)}
+.pgc{display:grid;gap:4px;text-align:center;font-size:13px;color:var(--mut);background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.pgc img,.pgc .ph{width:100%;aspect-ratio:1/1.414;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.pgc.done img{outline:2px solid var(--ok)}
+@media(max-width:480px){#list .act{display:grid;grid-template-columns:repeat(2,auto)}}

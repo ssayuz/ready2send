@@ -21,7 +21,7 @@
     img.onerror = () => {
       URL.revokeObjectURL(url);
       no(new Error(/hei[cf]/i.test(file.type + file.name)
-        ? '아이폰 HEIC 사진은 이 브라우저에서 열 수 없어요. 사파리로 열거나, 사진을 "JPEG로 공유"해서 다시 넣어 주세요.'
+        ? '아이폰 HEIC 사진은 이 브라우저에서 바로 열 수 없어요. 「HEIC → JPG 변환」(heic.html)으로 먼저 바꿔 주세요.'
         : '이 파일은 사진으로 열 수 없어요. JPG·PNG·WEBP 사진을 넣어 주세요.'));
     };
     img.src = url;

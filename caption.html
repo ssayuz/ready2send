@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진에 글자 넣기 · 말풍선 넣기 · 화살표 표시 무료 (업로드 없음) — Ready2Send</title>
+<meta name="description" content="사진에 글자 넣기 무료 도구: 말풍선, 화살표, 강조 네모, 테두리 글자를 사진에 넣고 끌어서 배치. 캡처 설명, 중고거래 사진, 단톡방 공지에. 사진을 서버에 올리지 않아요.">
+<link rel="canonical" href="https://ready2send.pe.kr/caption.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ready2Send">
+<meta property="og:title" content="사진에 글자 넣기 · 말풍선 넣기 · 화살표 표시 무료 (업로드 없음) — Ready2Send"><meta property="og:description" content="사진에 글자 넣기 무료 도구: 말풍선, 화살표, 강조 네모, 테두리 글자를 사진에 넣고 끌어서 배치. 캡처 설명, 중고거래 사진, 단톡방 공지에. 사진을 서버에 올리지 않아요.">
+<meta property="og:url" content="https://ready2send.pe.kr/caption.html"><meta property="og:image" content="https://ready2send.pe.kr/og.png">
+<meta name="theme-color" content="#d63d1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진에 글자·말풍선 넣기", "description": "사진에 글자 넣기 무료 도구: 말풍선, 화살표, 강조 네모, 테두리 글자를 사진에 넣고 끌어서 배치. 캡처 설명, 중고거래 사진, 단톡방 공지에. 사진을 서버에 올리지 않아요.", "url": "https://ready2send.pe.kr/caption.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 글자를 그리고 저장하는 일을 모두 이 기기 브라우저 안에서 해요."}}, {"@type": "Question", "name": "저장하면 화질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "원래 사진 크기 그대로 저장해요. JPG는 화질 92%로 저장하고, 화질 손실이 싫으면 PNG로 저장하세요."}}, {"@type": "Question", "name": "넣은 글자를 나중에 고칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "저장하기 전에는 언제든 골라서 글자·색·크기를 바꿀 수 있어요. 저장한 사진은 글자가 사진에 합쳐져서 다시 떼어낼 수 없어요."}}]}</script><meta name="google-adsense-account" content="ca-pub-6997696727555975"><meta name="naver-site-verification" content="47ec67969bbb30f41867e85c061a2ce7066a6cb1">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i>R</i>Ready2Send</a><nav class="nav" aria-label="도구"><a href="photo.html">증명사진</a><a href="shrink.html">용량 줄이기</a><a href="hide.html">가리기</a><a href="pdf.html">PDF</a><a href="index.html#all">전체 도구</a><a href="guide/">안내</a></nav></div></header>
+<main><section class="band"><div class="wrap">
+<h1>사진에 글자·말풍선 넣기</h1>
+<p class="mut" style="margin-top:8px">사진 위에 글자, 말풍선, 화살표, 네모 표시를 넣어요. 손가락이나 마우스로 끌어서 옮겨요. <span class="promise">🔒 <b>서버로 안 보내요</b> 파일은 이 기기 안에서만 처리돼요</span></p>
+<div style="margin-top:18px"><div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 고르기"><div><div class="ic">💬</div><b>사진을 끌어다 놓거나 눌러서 고르기</b><p class="mut small" style="margin:4px 0 0">JPG·PNG·WEBP · 화면 캡처는 Ctrl+V로 붙여 넣기</p></div></div>
+<input type="file" id="file" accept="image/*"  hidden></div>
+<div id="wk" hidden class="work" style="margin-top:14px"><div><canvas id="cv" style="max-width:100%;touch-action:none;border-radius:12px;background:#eee" aria-label="사진 편집 화면. 고른 표시를 끌어서 옮겨요."></canvas><p class="small mut" id="n">사진을 누르면 그 자리에 넣어요. 넣은 것은 끌어서 옮기고, 누르면 골라져요.</p></div>
+<div class="panel"><div class="btns" role="group" aria-label="넣을 것" id="kinds">
+<button type="button" class="btn sm" data-k="text">가 글자</button><button type="button" class="btn ghost sm" data-k="bubble">💬 말풍선</button><button type="button" class="btn ghost sm" data-k="arrow">➜ 화살표</button><button type="button" class="btn ghost sm" data-k="box">▢ 네모</button></div>
+<label class="f">글자<textarea id="txt" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)">여기를 보세요!</textarea></label>
+<div class="row"><label class="f">크기<input type="range" id="size" min="2" max="16" value="6"></label><label class="f" style="flex:0 0 64px">색<input type="color" id="col" value="#e8402a" style="height:40px;padding:2px"></label></div>
+<label class="f">글자 모양<select id="sty"><option value="outline">흰 테두리 글자</option><option value="plain">테두리 없이</option><option value="band">띠 위에 흰 글자</option></select></label>
+<div class="btns"><button type="button" class="btn ghost sm" id="del" disabled>고른 것 지우기</button><button type="button" class="btn ghost sm" id="undo">마지막 것 지우기</button></div>
+<div class="btns"><button type="button" class="btn wide" id="save">저장 (JPG)</button><button type="button" class="btn ghost" id="png">PNG</button></div></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap prose"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 글자를 그리고 저장하는 일을 모두 이 기기 브라우저 안에서 해요.</p></details><details><summary>저장하면 화질이 떨어지나요?</summary><p>원래 사진 크기 그대로 저장해요. JPG는 화질 92%로 저장하고, 화질 손실이 싫으면 PNG로 저장하세요.</p></details><details><summary>넣은 글자를 나중에 고칠 수 있나요?</summary><p>저장하기 전에는 언제든 골라서 글자·색·크기를 바꿀 수 있어요. 저장한 사진은 글자가 사진에 합쳐져서 다시 떼어낼 수 없어요.</p></details></div></div></section><section class="band" style="padding-top:0"><div class="wrap prose"><h2>이렇게 쓰세요</h2><ol><li>사진을 고르거나 화면 캡처를 Ctrl+V로 붙여 넣어요.</li><li>넣을 것(글자·말풍선·화살표·네모)을 고르고 사진 위 원하는 곳을 눌러요.</li><li>넣은 것은 끌어서 옮기고, 골라서 글자·크기·색을 바꿔요. 말풍선 꼬리와 화살표 끝은 작은 동그라미를 끌어요.</li><li>「저장」을 눌러요.</li></ol><h2>알아 두면 좋은 것</h2><p>단톡방에 보낼 안내 캡처는 빨간 네모와 화살표 하나면 충분해요. 너무 많이 넣으면 오히려 안 보여요.</p><p>밝은 배경엔 「흰 테두리 글자」, 복잡한 배경엔 「띠 위에 흰 글자」가 잘 읽혀요.</p><h2>이럴 때 쓰세요</h2>
+<ul><li>앱 사용법을 캡처해 부모님께 「여기를 누르세요」라고 알려 줄 때</li><li>중고거래 사진에 흠집 위치를 동그라미·화살표로 표시할 때</li><li>가게 사진에 가격·행사 문구를 넣어 SNS에 올릴 때</li><li>단톡방 공지 사진에 날짜·장소를 크게 적을 때</li></ul>
+<p>얼굴이나 번호판을 가리려면 <a href="mosaic.html">사진 모자이크</a>, 로고를 여러 장에 한 번에 넣으려면 <a href="mark.html">워터마크 넣기</a>를 쓰세요.</p></div></section><section class="band" style="padding-top:0"><div class="wrap"><h2>다른 도구</h2><div class="tools"><a class="tool" href="photo.html"><div class="ic">🪪</div><h3>증명사진 규격 맞추기</h3><p>여권·주민증·이력서·자격시험 규격으로 자르고, 용량 제한까지 맞춰요. 편의점 인화용 4×6 한 장도.</p></a><a class="tool" href="shrink.html"><div class="ic">🗜️</div><h3>사진 용량 줄이기</h3><p>"200KB 이하" 같은 제한에 맞춰 여러 장을 한 번에 줄여요. 위치 정보도 같이 지워요.</p></a><a class="tool" href="resize.html"><div class="ic">📐</div><h3>사진 크기·형식 바꾸기</h3><p>정확한 픽셀로 맞추거나 %로 줄이고, JPG·PNG·WEBP로 바꿔요. 여러 장 한 번에.</p></a><a class="tool" href="num2kor.html"><div class="ic">💴</div><h3>금액 한글로 쓰기</h3><p>1,234,000 → "금 일백이십삼만사천원정". 계약서·영수증용 한글·한자 금액.</p></a><a class="tool" href="wage.html"><div class="ic">⏱️</div><h3>시급·주휴수당 계산기</h3><p>시급과 근무 시간으로 주휴수당, 한 주·한 달 예상 급여. 최저임금 확인까지.</p></a><a class="tool" href="unit.html"><div class="ic">🔁</div><h3>단위 변환기</h3><p>길이·무게·넓이·부피·온도·속도·데이터. 근·돈·자·평 같은 전통 단위도.</p></a></div></div></section></main>
+<div class="ad" data-slot="bottom"></div>
+
+<footer class="foot"><div class="wrap">
+<nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>사진과 서류는 서버로 보내지 않고, 지금 쓰는 기기 안에서만 처리합니다.</p>
+<p>운영자 이윤재 · 문의 <a href="mailto:lyj150625@gmail.com">lyj150625@gmail.com</a> · © 2026 Ready2Send</p>
+</div></footer>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/caption.js"></script>
+</body></html>

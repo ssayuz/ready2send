@@ -1,0 +1,5 @@
+heic2any 0.0.4 — MIT License, Copyright (c) Alex Corvi (https://github.com/alexcorvi/heic2any)
+This bundle includes libheif (https://github.com/strukturag/libheif) compiled to JavaScript,
+licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0). Source: https://github.com/strukturag/libheif
+
+pdf.js 3.11.174 (pdfjs/) — Apache License 2.0, Copyright Mozilla Foundation (see pdfjs/LICENSE)
