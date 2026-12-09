@@ -173,8 +173,8 @@ def build_photo():
 <section class="band" style="padding-top:0"><div class="wrap prose">
 <div class="note">접수처마다 규격이 조금씩 달라요. 꼭 <b>시험 공고문이나 접수 화면의 사진 안내</b>를 먼저 확인하고 그 숫자대로 맞추세요. 자주 쓰는 규격은 <a href="guide/photo-size.html">증명사진 규격 정리</a>에 모아 두었어요.</div>
 <h2>자주 묻는 질문</h2>{faq_html(qs)}</div></section>'''
-    desc = '증명사진을 3.5×4.5cm, 3×4cm 반명함 등 규격 픽셀과 용량 제한(200KB 등)에 맞춰 무료로 자르고, 편의점 인화용 4×6 한 장으로 만들어요. 서버 업로드 없음.'
-    layout('photo.html', '증명사진 규격 맞추기 · 사진 크기·용량 조절 — Ready2Send', desc, body, ['photo.js'], [app_ld('증명사진 규격 맞추기', desc, 'photo.html'), faq_ld(qs)])
+    desc = '증명사진 규격 변환: 여권·신분증·이력서 사진을 3.5×4.5cm, 3×4cm 반명함 등 규격 크기·픽셀과 용량 제한(200KB 등)에 맞춰 무료로 자르고, 편의점 인화용 4×6 한 장으로 만들어요. 서버 업로드 없음.'
+    layout('photo.html', '증명사진 규격 변환 · 증명사진 크기 맞추기 (여권·신분증·이력서) — Ready2Send', desc, body, ['photo.js'], [app_ld('증명사진 규격 맞추기', desc, 'photo.html'), faq_ld(qs)])
 
 
 def build_shrink():
